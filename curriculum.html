@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currículum de Miguel López León: experiencia en Rocket Nova, formación en DAW y Sistemas de Telecomunicaciones e Informáticos, y stack tecnológico.">
     <title>Curriculum | Miguel López León</title>
     <link rel="stylesheet" href="styles.css">
     <script>
@@ -18,7 +19,7 @@
                 <span class="logo-letra">MLL</span>
                 <span class="logo-nombre">MIGUEL LÓPEZ LEÓN</span>
             </a>
-            <nav>
+            <nav aria-label="Navegación principal">
                 <ul>
                     <li><a href="index.html" data-i18n="nav-inicio">INICIO</a></li>
                     <li><a href="portafolio.html" data-i18n="nav-portafolio">PORTAFOLIO</a></li>
@@ -35,7 +36,101 @@
     <main>
         <section id="curriculum">
             <h2 data-i18n="cv-titulo">Curriculum</h2>
-            <p data-i18n="cv-texto">Soy Miguel, desarrollador web en formación con base en telecomunicaciones. Apasionado por el código, el aprendizaje y la constancia.</p>
+            <p class="cv-intro" data-i18n="cv-texto">
+                Soy Miguel López León, desarrollador web en formación (2.º CFGS DAW) con base previa en Sistemas de Telecomunicaciones e Informáticos. Me enfoco en escribir código limpio, probado y mantenible, con especial atención al rendimiento y a la experiencia de usuario.
+            </p>
+
+            <div class="cv-bloque">
+                <h3 class="cv-subtitulo" data-i18n="exp-titulo">Experiencia laboral</h3>
+                <article class="card-exp">
+                    <div class="exp-top">
+                        <div>
+                            <h4 data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</h4>
+                            <p class="exp-empresa">Rocket Nova · Grupo Novayira</p>
+                        </div>
+                        <span class="exp-fecha" data-i18n="exp-fecha">Octubre 2026 – Actualidad · Remoto</span>
+                    </div>
+                    <p class="exp-resumen" data-i18n="exp-resumen">
+                        Desarrollo y mantenimiento de un portal web multirol (afiliados, vendedores y compradores) siguiendo un flujo profesional basado en ramas por ticket, Pull Requests con revisión de código e integración continua.
+                    </p>
+                    <ul class="exp-lista">
+                        <li data-i18n="exp-logro-1">Resolución de incidencias de backend y frontend en Node.js, Express, JavaScript (ES6+), HTML5 y CSS3, conectando servicios con Supabase y pasarela Stripe.</li>
+                        <li data-i18n="exp-logro-2">Optimización del rendimiento percibido sustituyendo bloqueos de carga por skeletons reutilizables y peticiones en paralelo con Promise.all.</li>
+                        <li data-i18n="exp-logro-3">Mejoras de accesibilidad, diseño responsive, internacionalización (ES/EN), validación de endpoints y cobertura con tests unitarios en node:test, Prettier y Biome.</li>
+                    </ul>
+                    <div class="referencia-box">
+                        <strong data-i18n="ref-titulo">Referencia profesional:</strong>
+                        <span>Ingeniero Fernando Escurra · <a href="mailto:fernando@horecarentable.com">fernando@horecarentable.com</a></span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cv-bloque">
+                <h3 class="cv-subtitulo" data-i18n="edu-titulo">Formación académica</h3>
+                <div class="grid-dos">
+                    <article class="card-hab">
+                        <span class="exp-fecha">2025 – 2027</span>
+                        <h4 data-i18n="edu-daw">CFGS Desarrollo de Aplicaciones Web (DAW)</h4>
+                        <p class="exp-empresa">UNIVERSAE</p>
+                        <p class="cv-detalle" data-i18n="edu-daw-desc">Desarrollo frontend y backend, bases de datos relacionales, despliegue de aplicaciones web, APIs REST y programación orientada a objetos (Java y JavaScript).</p>
+                    </article>
+                    <article class="card-hab">
+                        <span class="exp-fecha" data-i18n="edu-completado">Titulación completada</span>
+                        <h4 data-i18n="edu-teleco">CFGS Sistemas de Telecomunicaciones e Informáticos</h4>
+                        <p class="exp-empresa" data-i18n="edu-cadiz">Cádiz</p>
+                        <p class="cv-detalle" data-i18n="edu-teleco-desc">Redes, administración de sistemas, infraestructura informática, diagnóstico de incidencias y mantenimiento de equipos.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cv-bloque">
+                <h3 class="cv-subtitulo" data-i18n="hab-titulo">Habilidades y tecnologías</h3>
+                <div class="grid-habilidades">
+                    <article class="card-hab">
+                        <h4 data-i18n="hab-front">Frontend</h4>
+                        <div class="chips">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript (ES6+)</span>
+                            <span data-i18n="hab-responsive">Diseño Responsive</span>
+                            <span data-i18n="hab-a11y">Accesibilidad</span>
+                            <span>i18n (ES/EN)</span>
+                        </div>
+                    </article>
+                    <article class="card-hab">
+                        <h4 data-i18n="hab-back">Backend y Datos</h4>
+                        <div class="chips">
+                            <span>Node.js</span>
+                            <span>Express</span>
+                            <span>REST APIs</span>
+                            <span>Supabase</span>
+                            <span>PostgreSQL / SQL</span>
+                            <span>Java</span>
+                        </div>
+                    </article>
+                    <article class="card-hab">
+                        <h4 data-i18n="hab-tools">Herramientas y Calidad</h4>
+                        <div class="chips">
+                            <span>Git &amp; GitHub</span>
+                            <span>Pull Requests</span>
+                            <span>node:test</span>
+                            <span>Prettier</span>
+                            <span>Biome</span>
+                            <span>Render</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cv-bloque">
+                <h3 class="cv-subtitulo" data-i18n="contacto-titulo">Contacto</h3>
+                <div class="hero-acciones">
+                    <a href="mailto:milo.gadir@gmail.com" class="btn-primario">milo.gadir@gmail.com</a>
+                    <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer" class="btn-secundario">GitHub</a>
+                    <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer" class="btn-secundario">LinkedIn</a>
+                    <a href="contacto.html" class="btn-secundario" data-i18n="cta-form">Formulario de contacto</a>
+                </div>
+            </div>
         </section>
     </main>
     <footer>

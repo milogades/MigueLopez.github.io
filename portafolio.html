@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos de desarrollo web de Miguel López León: Catálogo de Películas con API TMDB, Lista de la Compra interactiva, Catálogo de Videojuegos y prácticas DAW.">
     <title>Portafolio | Miguel López León</title>
     <link rel="stylesheet" href="styles.css">
     <script>
@@ -18,7 +19,7 @@
                 <span class="logo-letra">MLL</span>
                 <span class="logo-nombre">MIGUEL LÓPEZ LEÓN</span>
             </a>
-            <nav>
+            <nav aria-label="Navegación principal">
                 <ul>
                     <li><a href="index.html" data-i18n="nav-inicio">INICIO</a></li>
                     <li><a href="portafolio.html" class="activo" data-i18n="nav-portafolio">PORTAFOLIO</a></li>
@@ -34,7 +35,7 @@
     </header>
     <main>
         <section class="trabajos">
-            <h2 data-i18n="trabajos">Estos son algunos de mis proyectos</h2>
+            <h2 data-i18n="trabajos">Proyectos destacados</h2>
             <div class="caja-filtros">
                 <div class="filtros">
                     <button class="filtro activo" data-filtro="todos" data-i18n="filtro-todos">Todos</button>
@@ -44,27 +45,74 @@
                 </div>
                 <p class="contador" aria-live="polite"></p>
             </div>
-            <div class="grid-trabajos">
-                <a href="catalogo.html" class="tarjeta-link" data-tech="html css">
+            <div class="grid-trabajos grid-dos">
+                <div class="tarjeta-link" data-tech="html css javascript">
                     <article class="tarjeta">
-                        <div class="preview">
-                            <iframe src="catalogo.html" title="Vista previa catálogo manual" loading="lazy"></iframe>
+                        <a href="catalogo-api.html" class="preview-link">
+                            <div class="preview">
+                                <iframe src="catalogo-api.html" title="Vista previa Catálogo de Películas API" loading="lazy"></iframe>
+                            </div>
+                        </a>
+                        <span class="etiqueta" data-i18n="p1-etiqueta">Proyecto web · API</span>
+                        <h3 data-i18n="p1-titulo">Catálogo de Películas (TMDB)</h3>
+                        <p class="tarjeta-desc" data-i18n="p1-desc">Aplicación web conectada a la API de TMDB que muestra películas populares, mejor valoradas y próximos estrenos de forma dinámica.</p>
+                        <p class="tecnologias">HTML5 · CSS3 · JavaScript · Fetch API</p>
+                        <div class="tarjeta-acciones">
+                            <a href="catalogo-api.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
+                            <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
                         </div>
-                        <p class="etiqueta">Proyecto web · Manual</p>
-                        <h3>Catálogo de Películas (manual)</h3>
-                        <p class="tecnologias">HTML + CSS</p>
                     </article>
-                </a>
-                <a href="catalogo-api.html" class="tarjeta-link" data-tech="html css javascript">
+                </div>
+
+                <div class="tarjeta-link" data-tech="html css">
                     <article class="tarjeta">
-                        <div class="preview">
-                            <iframe src="catalogo-api.html" title="Vista previa catálogo API" loading="lazy"></iframe>
+                        <a href="catalogo.html" class="preview-link">
+                            <div class="preview">
+                                <iframe src="catalogo.html" title="Vista previa Catálogo de Películas manual" loading="lazy"></iframe>
+                            </div>
+                        </a>
+                        <span class="etiqueta" data-i18n="p2-etiqueta">Proyecto web · Maquetación</span>
+                        <h3 data-i18n="p2-titulo">Catálogo de Películas (Manual)</h3>
+                        <p class="tarjeta-desc" data-i18n="p2-desc">Maquetación editorial responsive con rankings curados, fichas visuales y jerarquía tipográfica hecha con HTML y CSS puro.</p>
+                        <p class="tecnologias">HTML5 · CSS3 · Diseño Responsive</p>
+                        <div class="tarjeta-acciones">
+                            <a href="catalogo.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
+                            <a href="https://github.com/milogades/MigueLopez.github.io" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
                         </div>
-                        <p class="etiqueta">Proyecto web · Automático</p>
-                        <h3>Catálogo de Películas (API)</h3>
-                        <p class="tecnologias">HTML + CSS + JavaScript</p>
                     </article>
-                </a>
+                </div>
+
+                <div class="tarjeta-link" data-tech="html css javascript">
+                    <article class="tarjeta">
+                        <div class="preview preview-ilustrado">
+                            <div class="preview-icono" aria-hidden="true">🛒</div>
+                            <p class="preview-sub">lista-compra</p>
+                        </div>
+                        <span class="etiqueta" data-i18n="p3-etiqueta">Aplicación web · Utilidad</span>
+                        <h3 data-i18n="p3-titulo">Lista de la Compra Interactiva</h3>
+                        <p class="tarjeta-desc" data-i18n="p3-desc">App web ligera para gestionar la compra diaria con contadores de unidades, marcado rápido y exportación directa por WhatsApp.</p>
+                        <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
+                        <div class="tarjeta-acciones">
+                            <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer" class="btn-chip">GitHub</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="tarjeta-link" data-tech="html css javascript">
+                    <article class="tarjeta">
+                        <div class="preview preview-ilustrado">
+                            <div class="preview-icono" aria-hidden="true">🎮</div>
+                            <p class="preview-sub">catalogo-videojuegos</p>
+                        </div>
+                        <span class="etiqueta" data-i18n="p4-etiqueta">Proyecto web · Catálogo</span>
+                        <h3 data-i18n="p4-titulo">Catálogo de Videojuegos</h3>
+                        <p class="tarjeta-desc" data-i18n="p4-desc">Catálogo web de videojuegos con tarjetas estructuradas, diseño adaptable a móvil y organización clara de contenidos.</p>
+                        <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
+                        <div class="tarjeta-acciones">
+                            <a href="https://github.com/milogades/catalogo-videojuegos" target="_blank" rel="noopener noreferrer" class="btn-chip">GitHub</a>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
     </main>

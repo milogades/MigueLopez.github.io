@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio | Miguel López León</title>
+    <meta name="description" content="Portfolio profesional de Miguel López León, Desarrollador Web Full Stack (DAW) en Cádiz. Experiencia en Rocket Nova con Node.js, Express, Supabase, JavaScript, HTML y CSS.">
+    <title>Miguel López León | Desarrollador Web</title>
     <link rel="stylesheet" href="styles.css">
     <script>
         if (localStorage.getItem("tema") === "oscuro") {
@@ -19,7 +20,7 @@
                 <span class="logo-letra">MLL</span>
                 <span class="logo-nombre">MIGUEL LÓPEZ LEÓN</span>
             </a>
-            <nav>
+            <nav aria-label="Navegación principal">
                 <ul>
                     <li><a href="index.html" class="activo" data-i18n="nav-inicio">INICIO</a></li>
                     <li><a href="portafolio.html" data-i18n="nav-portafolio">PORTAFOLIO</a></li>
@@ -36,41 +37,183 @@
 
     <main>
         <section class="hero">
+            <p class="hero-badge" data-i18n="hero-badge">Desarrollador Web · Cádiz / Remoto</p>
             <h1>
                 <span data-i18n="hero-1">Soy</span>
-                <span class="naranja">Miguel López León</span><span data-i18n="hero-2">, estudiante de Desarrollo de Aplicaciones Web (DAW). Aquí encontrarás mis proyectos y mi formación en</span>
-                <span class="naranja" data-i18n="hero-3">desarrollo web</span>.
+                <span class="naranja">Miguel López León</span><span data-i18n="hero-2">, desarrollador web especializado en</span>
+                <span class="naranja" data-i18n="hero-3">aplicaciones web modernas</span>.
             </h1>
-            <p class="hero-texto">
-                <span data-i18n="hero-4">Explora y no dudes en</span>
-                <a href="contacto.html" class="btn-contacto" data-i18n="hero-btn">contactarme</a>
-                <span data-i18n="hero-5">para más información.</span>
+            <p class="hero-texto" data-i18n="hero-bio">
+                Estudiante de 2.º de CFGS Desarrollo de Aplicaciones Web (DAW) con titulación previa en Sistemas de Telecomunicaciones e Informáticos. Actualmente realizo prácticas como desarrollador web en Rocket Nova, trabajando en producción con Node.js, Express, Supabase, JavaScript y buenas prácticas de código.
             </p>
+            <div class="hero-acciones">
+                <a href="portafolio.html" class="btn-primario" data-i18n="hero-ver-proyectos">Ver proyectos</a>
+                <a href="curriculum.html" class="btn-secundario" data-i18n="hero-ver-cv">Experiencia y CV</a>
+                <a href="contacto.html" class="btn-secundario" data-i18n="hero-btn">Contactarme</a>
+            </div>
+            <div class="hero-enlaces">
+                <a href="mailto:milo.gadir@gmail.com">milo.gadir@gmail.com</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </section>
+
+        <section class="seccion" id="experiencia">
+            <div class="seccion-cabecera">
+                <h2 data-i18n="exp-titulo">Experiencia laboral</h2>
+                <a href="curriculum.html" class="enlace-seccion" data-i18n="exp-ver-mas">Ver currículum completo →</a>
+            </div>
+            <article class="card-exp">
+                <div class="exp-top">
+                    <div>
+                        <h3 data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</h3>
+                        <p class="exp-empresa">Rocket Nova · Grupo Novayira</p>
+                    </div>
+                    <span class="exp-fecha" data-i18n="exp-fecha">Octubre 2026 – Actualidad · Remoto</span>
+                </div>
+                <p class="exp-resumen" data-i18n="exp-resumen">
+                    Desarrollo y mantenimiento de un portal web multirol (afiliados, vendedores y compradores) siguiendo un flujo profesional basado en ramas por ticket, Pull Requests con revisión de código e integración continua.
+                </p>
+                <ul class="exp-lista">
+                    <li data-i18n="exp-logro-1">Resolución de incidencias de backend y frontend en Node.js, Express, JavaScript (ES6+), HTML5 y CSS3, conectando servicios con Supabase y pasarela Stripe.</li>
+                    <li data-i18n="exp-logro-2">Optimización del rendimiento percibido sustituyendo bloqueos de carga por skeletons reutilizables y peticiones en paralelo con Promise.all.</li>
+                    <li data-i18n="exp-logro-3">Mejoras de accesibilidad, diseño responsive, internacionalización (ES/EN), validación de endpoints y cobertura con tests unitarios en node:test, Prettier y Biome.</li>
+                </ul>
+                <div class="chips">
+                    <span>Node.js</span>
+                    <span>Express</span>
+                    <span>JavaScript</span>
+                    <span>Supabase</span>
+                    <span>HTML5 &amp; CSS3</span>
+                    <span>Git &amp; Pull Requests</span>
+                    <span>node:test</span>
+                    <span>Prettier &amp; Biome</span>
+                    <span>i18n (ES/EN)</span>
+                </div>
+                <div class="referencia-box">
+                    <strong data-i18n="ref-titulo">Referencia profesional:</strong>
+                    <span>Ingeniero Fernando Escurra · <a href="mailto:fernando@horecarentable.com">fernando@horecarentable.com</a></span>
+                </div>
+            </article>
+        </section>
+
+        <section class="seccion" id="habilidades">
+            <h2 data-i18n="hab-titulo">Habilidades y tecnologías</h2>
+            <div class="grid-habilidades">
+                <article class="card-hab">
+                    <h3 data-i18n="hab-front">Frontend</h3>
+                    <div class="chips">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript (ES6+)</span>
+                        <span data-i18n="hab-responsive">Diseño Responsive</span>
+                        <span data-i18n="hab-a11y">Accesibilidad</span>
+                        <span>i18n (ES/EN)</span>
+                    </div>
+                </article>
+                <article class="card-hab">
+                    <h3 data-i18n="hab-back">Backend y Datos</h3>
+                    <div class="chips">
+                        <span>Node.js</span>
+                        <span>Express</span>
+                        <span>REST APIs</span>
+                        <span>Supabase</span>
+                        <span>PostgreSQL / SQL</span>
+                        <span>Java</span>
+                    </div>
+                </article>
+                <article class="card-hab">
+                    <h3 data-i18n="hab-tools">Herramientas y Calidad</h3>
+                    <div class="chips">
+                        <span>Git &amp; GitHub</span>
+                        <span>Pull Requests</span>
+                        <span>node:test</span>
+                        <span>Prettier</span>
+                        <span>Biome</span>
+                        <span>Render</span>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <section class="trabajos">
-            <h2 data-i18n="trabajos">Estos son algunos de mis proyectos</h2>
+            <div class="seccion-cabecera">
+                <h2 data-i18n="trabajos">Proyectos destacados</h2>
+                <a href="portafolio.html" class="enlace-seccion" data-i18n="proj-ver-todos">Ver todos con filtros →</a>
+            </div>
             <div class="grid-trabajos grid-dos">
-                <a href="catalogo.html" class="tarjeta-link">
-                    <article class="tarjeta">
+                <article class="tarjeta">
+                    <a href="catalogo-api.html" class="preview-link">
                         <div class="preview">
-                            <iframe src="catalogo.html" title="Vista previa catálogo manual"></iframe>
+                            <iframe src="catalogo-api.html" title="Vista previa Catálogo de Películas API" loading="lazy"></iframe>
                         </div>
-                        <p class="etiqueta">Proyecto web · Manual</p>
-                        <h3>Catálogo de Películas (manual)</h3>
-                        <p class="tecnologias">HTML + CSS</p>
-                    </article>
-                </a>
-                <a href="catalogo-api.html" class="tarjeta-link">
-                    <article class="tarjeta">
+                    </a>
+                    <span class="etiqueta" data-i18n="p1-etiqueta">Proyecto web · API</span>
+                    <h3 data-i18n="p1-titulo">Catálogo de Películas (TMDB)</h3>
+                    <p class="tarjeta-desc" data-i18n="p1-desc">Aplicación web conectada a la API de TMDB que muestra películas populares, mejor valoradas y próximos estrenos de forma dinámica.</p>
+                    <p class="tecnologias">HTML5 · CSS3 · JavaScript · Fetch API</p>
+                    <div class="tarjeta-acciones">
+                        <a href="catalogo-api.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
+                        <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <a href="catalogo.html" class="preview-link">
                         <div class="preview">
-                            <iframe src="catalogo-api.html" title="Vista previa catálogo API"></iframe>
+                            <iframe src="catalogo.html" title="Vista previa Catálogo de Películas manual" loading="lazy"></iframe>
                         </div>
-                        <p class="etiqueta">Proyecto web · Automático</p>
-                        <h3>Catálogo de Películas (API)</h3>
-                        <p class="tecnologias">HTML + CSS + JavaScript</p>
-                    </article>
-                </a>
+                    </a>
+                    <span class="etiqueta" data-i18n="p2-etiqueta">Proyecto web · Maquetación</span>
+                    <h3 data-i18n="p2-titulo">Catálogo de Películas (Manual)</h3>
+                    <p class="tarjeta-desc" data-i18n="p2-desc">Maquetación editorial responsive con rankings curados, fichas visuales y jerarquía tipográfica hecha con HTML y CSS puro.</p>
+                    <p class="tecnologias">HTML5 · CSS3 · Diseño Responsive</p>
+                    <div class="tarjeta-acciones">
+                        <a href="catalogo.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
+                        <a href="https://github.com/milogades/MigueLopez.github.io" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="preview preview-ilustrado">
+                        <div class="preview-icono" aria-hidden="true">🛒</div>
+                        <p class="preview-sub">lista-compra</p>
+                    </div>
+                    <span class="etiqueta" data-i18n="p3-etiqueta">Aplicación web · Utilidad</span>
+                    <h3 data-i18n="p3-titulo">Lista de la Compra Interactiva</h3>
+                    <p class="tarjeta-desc" data-i18n="p3-desc">App web ligera para gestionar la compra diaria con contadores de unidades, marcado rápido y exportación directa por WhatsApp.</p>
+                    <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
+                    <div class="tarjeta-acciones">
+                        <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer" class="btn-chip">GitHub</a>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="preview preview-ilustrado">
+                        <div class="preview-icono" aria-hidden="true">🎮</div>
+                        <p class="preview-sub">catalogo-videojuegos</p>
+                    </div>
+                    <span class="etiqueta" data-i18n="p4-etiqueta">Proyecto web · Catálogo</span>
+                    <h3 data-i18n="p4-titulo">Catálogo de Videojuegos</h3>
+                    <p class="tarjeta-desc" data-i18n="p4-desc">Catálogo web de videojuegos con tarjetas estructuradas, diseño adaptable a móvil y organización clara de contenidos.</p>
+                    <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
+                    <div class="tarjeta-acciones">
+                        <a href="https://github.com/milogades/catalogo-videojuegos" target="_blank" rel="noopener noreferrer" class="btn-chip">GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion cta-contacto">
+            <h2 data-i18n="cta-titulo">¿Hablamos?</h2>
+            <p class="cta-texto" data-i18n="cta-texto">Busco oportunidades como desarrollador web junior en remoto o en Cádiz. Escríbeme directamente o conéctate conmigo en GitHub y LinkedIn.</p>
+            <div class="hero-acciones">
+                <a href="mailto:milo.gadir@gmail.com" class="btn-primario">milo.gadir@gmail.com</a>
+                <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer" class="btn-secundario">LinkedIn</a>
+                <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer" class="btn-secundario">GitHub</a>
+                <a href="contacto.html" class="btn-secundario" data-i18n="cta-form">Formulario de contacto</a>
             </div>
         </section>
     </main>
