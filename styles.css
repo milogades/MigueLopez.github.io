@@ -285,6 +285,34 @@ textarea:focus-visible {
     margin-bottom: 0.4rem;
 }
 
+.titulo-enlace {
+    text-decoration: none;
+}
+
+.flecha {
+    display: inline-block;
+    margin-left: 0.15rem;
+    font-size: 0.9em;
+    transition: transform 0.2s ease;
+}
+
+/* Toda la ficha del proyecto se puede pulsar */
+.proyecto {
+    position: relative;
+}
+
+.titulo-enlace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.proyecto-enlaces {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+}
+
 .proyecto-enlaces {
     display: flex;
     gap: 1.5rem;
@@ -806,6 +834,59 @@ body > footer {
 
     .puesto-fecha {
         margin: 0.15rem 0 0;
+    }
+}
+
+/* Con ratón: la ficha se ilumina al pasar por encima */
+@media (hover: hover) and (min-width: 901px) {
+    .puesto,
+    .proyecto {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .puesto::before,
+    .proyecto::before {
+        content: "";
+        position: absolute;
+        inset: -1.2rem -1.5rem;
+        z-index: -1;
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: inset 0 0 0 1px var(--borde);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .puesto:hover::before,
+    .proyecto:hover::before {
+        opacity: 1;
+    }
+
+    .bloque > h2 {
+        margin-bottom: 2.1rem;
+    }
+
+    .titulo-enlace::after {
+        inset: -1.2rem -1.5rem;
+    }
+
+    .puesto h3,
+    .titulo-enlace {
+        transition: color 0.2s ease;
+    }
+
+    .puesto:hover h3,
+    .proyecto:hover .titulo-enlace {
+        color: var(--acento);
+    }
+
+    .proyecto:hover .flecha {
+        transform: translate(0.25rem, -0.25rem);
+    }
+
+    .proyecto:hover img {
+        border-color: var(--acento);
     }
 }
 
