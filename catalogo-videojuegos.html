@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Videojuegos · IMDb vs Vandal vs Metacritic PS5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111;
+      --border: #1e1e1e;
+      --imdb: #f5c518;
+      --vandal: #e84040;
+      --meta: #66cc33;
+      --all: #00e5a0;
+      --text: #f0f0f0;
+      --muted: #666;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; }
+
+    header { padding: 2.5rem 3rem; border-bottom: 1px solid var(--border); }
+    header h1 { font-size: clamp(1.5rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    header p { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--muted); }
+
+    .legend {
+      display: flex; gap: 1.5rem; padding: 1.25rem 3rem;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot-imdb { background: var(--imdb); }
+    .dot-vandal { background: var(--vandal); }
+    .dot-meta { background: var(--meta); }
+    .dot-all { background: var(--all); }
+
+    .tabs { display: flex; gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab {
+      padding: 0.9rem 1.5rem; background: var(--surface);
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      cursor: pointer; color: var(--muted); border: none;
+      letter-spacing: 0.08em; transition: all 0.2s;
+    }
+    .tab.active { color: var(--text); background: #161616; }
+    .tab:hover { color: var(--text); }
+
+    .content { display: none; }
+    .content.active { display: block; }
+
+    /* LISTAS */
+    .list-wrapper { margin: 2rem 3rem; }
+    .list-title { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+    .list-title.imdb { color: var(--imdb); }
+    .list-title.vandal { color: var(--vandal); }
+    .list-title.meta { color: var(--meta); }
+    .list-title.shared { color: var(--all); }
+
+    .game-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+    .game-item {
+      background: var(--surface); padding: 0.9rem 1.75rem;
+      display: grid; grid-template-columns: 2rem 1fr auto;
+      align-items: center; gap: 1rem; transition: background 0.2s;
+    }
+    .game-item:hover { background: #161616; }
+    .game-item.shared-imdb { border-left: 2px solid var(--imdb); }
+    .game-item.shared-vandal { border-left: 2px solid var(--vandal); }
+    .game-item.shared-meta { border-left: 2px solid var(--meta); }
+    .game-item.shared-all { border-left: 3px solid var(--all); }
+
+    .game-rank { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+    .game-info { display: flex; flex-direction: column; gap: 0.15rem; }
+    .game-title { font-size: 0.88rem; font-weight: 700; }
+    .game-meta { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+    .game-score { font-family: 'DM Mono', monospace; font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+    .game-score.imdb { color: var(--imdb); }
+    .game-score.vandal { color: var(--vandal); }
+    .game-score.meta { color: var(--meta); }
+
+    /* COINCIDENCIAS */
+    .shared-item {
+      background: var(--surface); padding: 1.1rem 1.75rem;
+      display: grid; grid-template-columns: 1fr auto auto auto;
+      align-items: center; gap: 1rem;
+      border-left: 3px solid var(--all);
+      transition: background 0.2s;
+    }
+    .shared-item:hover { background: #161616; }
+    .shared-info .shared-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .shared-info .shared-year { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+    .badge {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      padding: 0.2rem 0.5rem; border-radius: 2px; white-space: nowrap;
+    }
+    .badge-imdb { background: rgba(245,197,24,0.15); color: var(--imdb); }
+    .badge-vandal { background: rgba(232,64,64,0.15); color: var(--vandal); }
+    .badge-meta { background: rgba(102,204,51,0.15); color: var(--meta); }
+
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 3rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      header { padding: 1.5rem; }
+      .legend { padding: 1rem 1.5rem; gap: 0.75rem; }
+      .list-wrapper { margin: 1rem; }
+      .game-item { grid-template-columns: 1.5rem 1fr auto; padding: 0.75rem 1rem; }
+      .shared-item { grid-template-columns: 1fr; padding: 1rem; }
+      .badge { display: none; }
+      footer { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Top Videojuegos · <span style="color:var(--imdb)">IMDb</span> · <span style="color:var(--vandal)">Vandal</span> · <span style="color:var(--meta)">Metacritic PS5</span></h1>
+  <p>Comparativa de los rankings de mejores videojuegos de la historia · Datos 2024–2025</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="dot dot-imdb"></div> IMDb (votos usuarios)</div>
+  <div class="legend-item"><div class="dot dot-vandal"></div> Vandal (media Vandal + Meta + usuarios)</div>
+  <div class="legend-item"><div class="dot dot-meta"></div> Metacritic PS5 (críticos)</div>
+  <div class="legend-item"><div class="dot dot-all"></div> Aparece en 2+ listas</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('imdb',this)">⭐ Top 25 IMDb</button>
+  <button class="tab" onclick="showTab('vandal',this)">🎮 Top 25 Vandal</button>
+  <button class="tab" onclick="showTab('meta',this)">🟢 Top 25 Metacritic PS5</button>
+  <button class="tab" onclick="showTab('shared',this)">🏆 Coincidencias</button>
+</div>
+
+<!-- IMDb -->
+<div id="tab-imdb" class="content active">
+  <div class="list-wrapper">
+    <div class="list-title imdb">IMDb · Top 25 Videojuegos más valorados por usuarios</div>
+    <div class="game-list">
+      <div class="game-item shared-imdb"><span class="game-rank">#1</span><div class="game-info"><div class="game-title">The Last of Us</div><div class="game-meta">Naughty Dog · 2013</div></div><span class="game-score imdb">9.7</span></div>
+      <div class="game-item"><span class="game-rank">#2</span><div class="game-info"><div class="game-title">God of War</div><div class="game-meta">Santa Monica · 2018</div></div><span class="game-score imdb">9.5</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#3</span><div class="game-info"><div class="game-title">The Legend of Zelda: Breath of the Wild</div><div class="game-meta">Nintendo · 2017</div></div><span class="game-score imdb">9.4</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#4</span><div class="game-info"><div class="game-title">Sekiro: Shadows Die Twice</div><div class="game-meta">FromSoftware · 2019</div></div><span class="game-score imdb">9.0</span></div>
+      <div class="game-item"><span class="game-rank">#5</span><div class="game-info"><div class="game-title">Minecraft</div><div class="game-meta">Mojang · 2009</div></div><span class="game-score imdb">8.8</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#6</span><div class="game-info"><div class="game-title">Red Dead Redemption II</div><div class="game-meta">Rockstar · 2018</div></div><span class="game-score imdb">9.8</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#7</span><div class="game-info"><div class="game-title">God of War Ragnarök</div><div class="game-meta">Santa Monica · 2022</div></div><span class="game-score imdb">9.5</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#8</span><div class="game-info"><div class="game-title">Portal 2</div><div class="game-meta">Valve · 2011</div></div><span class="game-score imdb">9.4</span></div>
+      <div class="game-item"><span class="game-rank">#9</span><div class="game-info"><div class="game-title">Uncharted 4: A Thief's End</div><div class="game-meta">Naughty Dog · 2016</div></div><span class="game-score imdb">9.4</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#10</span><div class="game-info"><div class="game-title">Elden Ring</div><div class="game-meta">FromSoftware · 2022</div></div><span class="game-score imdb">9.4</span></div>
+      <div class="game-item"><span class="game-rank">#11</span><div class="game-info"><div class="game-title">Doom Eternal</div><div class="game-meta">id Software · 2020</div></div><span class="game-score imdb">8.6</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#12</span><div class="game-info"><div class="game-title">Grand Theft Auto V</div><div class="game-meta">Rockstar · 2013</div></div><span class="game-score imdb">9.4</span></div>
+      <div class="game-item"><span class="game-rank">#13</span><div class="game-info"><div class="game-title">Hollow Knight</div><div class="game-meta">Team Cherry · 2017</div></div><span class="game-score imdb">8.9</span></div>
+      <div class="game-item"><span class="game-rank">#14</span><div class="game-info"><div class="game-title">The Last of Us Parte II</div><div class="game-meta">Naughty Dog · 2020</div></div><span class="game-score imdb">8.8</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#15</span><div class="game-info"><div class="game-title">Clair Obscur: Expedition 33</div><div class="game-meta">Sandfall Interactive · 2025</div></div><span class="game-score imdb">9.6</span></div>
+      <div class="game-item"><span class="game-rank">#16</span><div class="game-info"><div class="game-title">Celeste</div><div class="game-meta">Maddy Thorson · 2018</div></div><span class="game-score imdb">8.6</span></div>
+      <div class="game-item"><span class="game-rank">#17</span><div class="game-info"><div class="game-title">Dark Souls III</div><div class="game-meta">FromSoftware · 2016</div></div><span class="game-score imdb">9.1</span></div>
+      <div class="game-item"><span class="game-rank">#18</span><div class="game-info"><div class="game-title">Super Mario Odyssey</div><div class="game-meta">Nintendo · 2017</div></div><span class="game-score imdb">9.0</span></div>
+      <div class="game-item"><span class="game-rank">#19</span><div class="game-info"><div class="game-title">Cuphead</div><div class="game-meta">Studio MDHR · 2017</div></div><span class="game-score imdb">8.6</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#20</span><div class="game-info"><div class="game-title">Metal Gear Solid V: The Phantom Pain</div><div class="game-meta">Konami · 2015</div></div><span class="game-score imdb">8.7</span></div>
+      <div class="game-item"><span class="game-rank">#21</span><div class="game-info"><div class="game-title">God of War III</div><div class="game-meta">Santa Monica · 2010</div></div><span class="game-score imdb">9.1</span></div>
+      <div class="game-item shared-imdb"><span class="game-rank">#22</span><div class="game-info"><div class="game-title">The Witcher 3: Wild Hunt</div><div class="game-meta">CD Projekt RED · 2015</div></div><span class="game-score imdb">9.6</span></div>
+      <div class="game-item"><span class="game-rank">#23</span><div class="game-info"><div class="game-title">Before Your Eyes</div><div class="game-meta">GoodbyeWorld Games · 2021</div></div><span class="game-score imdb">8.6</span></div>
+      <div class="game-item"><span class="game-rank">#24</span><div class="game-info"><div class="game-title">Hollow Knight: Silksong</div><div class="game-meta">Team Cherry · 2025</div></div><span class="game-score imdb">9.1</span></div>
+      <div class="game-item"><span class="game-rank">#25</span><div class="game-info"><div class="game-title">Devil May Cry 5</div><div class="game-meta">Capcom · 2019</div></div><span class="game-score imdb">8.4</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VANDAL -->
+<div id="tab-vandal" class="content">
+  <div class="list-wrapper">
+    <div class="list-title vandal">Vandal · Top 25 (media Vandal + Metacritic + usuarios)</div>
+    <div class="game-list">
+      <div class="game-item shared-vandal"><span class="game-rank">#1</span><div class="game-info"><div class="game-title">Elden Ring</div><div class="game-meta">FromSoftware · Xbox One/PC/PS4</div></div><span class="game-score vandal">9.82</span></div>
+      <div class="game-item shared-vandal"><span class="game-rank">#2</span><div class="game-info"><div class="game-title">Red Dead Redemption 2</div><div class="game-meta">Rockstar · Xbox One</div></div><span class="game-score vandal">9.68</span></div>
+      <div class="game-item"><span class="game-rank">#3</span><div class="game-info"><div class="game-title">Persona 5 Royal</div><div class="game-meta">Atlus · PS4</div></div><span class="game-score vandal">9.67</span></div>
+      <div class="game-item"><span class="game-rank">#4</span><div class="game-info"><div class="game-title">Elden Ring</div><div class="game-meta">FromSoftware · PC</div></div><span class="game-score vandal">9.65</span></div>
+      <div class="game-item"><span class="game-rank">#5</span><div class="game-info"><div class="game-title">Hades 2</div><div class="game-meta">Supergiant · Switch</div></div><span class="game-score vandal">9.65</span></div>
+      <div class="game-item"><span class="game-rank">#6</span><div class="game-info"><div class="game-title">Half-Life: Alyx</div><div class="game-meta">Valve · PC VR</div></div><span class="game-score vandal">9.63</span></div>
+      <div class="game-item shared-vandal"><span class="game-rank">#7</span><div class="game-info"><div class="game-title">Red Dead Redemption 2</div><div class="game-meta">Rockstar · PS4</div></div><span class="game-score vandal">9.63</span></div>
+      <div class="game-item"><span class="game-rank">#8</span><div class="game-info"><div class="game-title">Persona 5 Royal</div><div class="game-meta">Atlus · Switch</div></div><span class="game-score vandal">9.63</span></div>
+      <div class="game-item"><span class="game-rank">#9</span><div class="game-info"><div class="game-title">Elden Ring: Shadow of the Erdtree</div><div class="game-meta">FromSoftware · PC</div></div><span class="game-score vandal">9.60</span></div>
+      <div class="game-item"><span class="game-rank">#10</span><div class="game-info"><div class="game-title">The Legend of Zelda: Tears of the Kingdom</div><div class="game-meta">Nintendo · Switch</div></div><span class="game-score vandal">9.58</span></div>
+      <div class="game-item"><span class="game-rank">#11</span><div class="game-info"><div class="game-title">Baldur's Gate 3</div><div class="game-meta">Larian Studios · PC</div></div><span class="game-score vandal">9.54</span></div>
+      <div class="game-item"><span class="game-rank">#12</span><div class="game-info"><div class="game-title">The Legend of Zelda: Breath of the Wild</div><div class="game-meta">Nintendo · Switch</div></div><span class="game-score vandal">9.54</span></div>
+      <div class="game-item"><span class="game-rank">#13</span><div class="game-info"><div class="game-title">Super Mario Odyssey</div><div class="game-meta">Nintendo · Switch</div></div><span class="game-score vandal">9.52</span></div>
+      <div class="game-item"><span class="game-rank">#14</span><div class="game-info"><div class="game-title">The Legend of Zelda: Ocarina of Time 3D</div><div class="game-meta">Nintendo · 3DS</div></div><span class="game-score vandal">9.49</span></div>
+      <div class="game-item"><span class="game-rank">#15</span><div class="game-info"><div class="game-title">Elden Ring</div><div class="game-meta">FromSoftware · PS4</div></div><span class="game-score vandal">9.49</span></div>
+      <div class="game-item"><span class="game-rank">#16</span><div class="game-info"><div class="game-title">Persona 5 Royal</div><div class="game-meta">Atlus · PC</div></div><span class="game-score vandal">9.48</span></div>
+      <div class="game-item"><span class="game-rank">#17</span><div class="game-info"><div class="game-title">Super Smash Bros. Ultimate</div><div class="game-meta">Nintendo · Switch</div></div><span class="game-score vandal">9.48</span></div>
+      <div class="game-item"><span class="game-rank">#18</span><div class="game-info"><div class="game-title">Persona 4 Golden</div><div class="game-meta">Atlus · PS Vita</div></div><span class="game-score vandal">9.46</span></div>
+      <div class="game-item"><span class="game-rank">#19</span><div class="game-info"><div class="game-title">Hades 2</div><div class="game-meta">Supergiant · PC</div></div><span class="game-score vandal">9.44</span></div>
+      <div class="game-item"><span class="game-rank">#20</span><div class="game-info"><div class="game-title">The Last of Us Remasterizado</div><div class="game-meta">Naughty Dog · PS4</div></div><span class="game-score vandal">9.44</span></div>
+      <div class="game-item"><span class="game-rank">#21</span><div class="game-info"><div class="game-title">Persona 5</div><div class="game-meta">Atlus · PS4</div></div><span class="game-score vandal">9.44</span></div>
+      <div class="game-item shared-vandal"><span class="game-rank">#22</span><div class="game-info"><div class="game-title">Grand Theft Auto V</div><div class="game-meta">Rockstar · PS4</div></div><span class="game-score vandal">9.42</span></div>
+      <div class="game-item"><span class="game-rank">#23</span><div class="game-info"><div class="game-title">Portal 2</div><div class="game-meta">Valve · PC</div></div><span class="game-score vandal">9.41</span></div>
+      <div class="game-item"><span class="game-rank">#24</span><div class="game-info"><div class="game-title">Sekiro: Shadows Die Twice</div><div class="game-meta">FromSoftware · Xbox One</div></div><span class="game-score vandal">9.40</span></div>
+      <div class="game-item"><span class="game-rank">#25</span><div class="game-info"><div class="game-title">Half-Life 2</div><div class="game-meta">Valve · PC</div></div><span class="game-score vandal">9.39</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- METACRITIC -->
+<div id="tab-meta" class="content">
+  <div class="list-wrapper">
+    <div class="list-title meta">Metacritic PS5 · Top 25 juegos mejor valorados por críticos</div>
+    <div class="game-list">
+      <div class="game-item shared-meta"><span class="game-rank">#1</span><div class="game-info"><div class="game-title">Elden Ring</div><div class="game-meta">FromSoftware · Feb 2022</div></div><span class="game-score meta">96</span></div>
+      <div class="game-item shared-meta"><span class="game-rank">#2</span><div class="game-info"><div class="game-title">Baldur's Gate 3</div><div class="game-meta">Larian Studios · Sep 2023</div></div><span class="game-score meta">96</span></div>
+      <div class="game-item"><span class="game-rank">#3</span><div class="game-info"><div class="game-title">Astro Bot</div><div class="game-meta">Team Asobi · Sep 2024</div></div><span class="game-score meta">94</span></div>
+      <div class="game-item"><span class="game-rank">#4</span><div class="game-info"><div class="game-title">Elden Ring: Shadow of the Erdtree</div><div class="game-meta">FromSoftware · Jun 2024</div></div><span class="game-score meta">94</span></div>
+      <div class="game-item shared-meta"><span class="game-rank">#5</span><div class="game-info"><div class="game-title">The Witcher 3: Wild Hunt - Complete Edition</div><div class="game-meta">CD Projekt RED · Dic 2022</div></div><span class="game-score meta">94</span></div>
+      <div class="game-item"><span class="game-rank">#6</span><div class="game-info"><div class="game-title">Metaphor: ReFantazio</div><div class="game-meta">Atlus · Oct 2024</div></div><span class="game-score meta">94</span></div>
+      <div class="game-item shared-meta"><span class="game-rank">#7</span><div class="game-info"><div class="game-title">God of War: Ragnarök</div><div class="game-meta">Santa Monica · Nov 2022</div></div><span class="game-score meta">94</span></div>
+      <div class="game-item"><span class="game-rank">#8</span><div class="game-info"><div class="game-title">Hades</div><div class="game-meta">Supergiant · Ago 2021</div></div><span class="game-score meta">93</span></div>
+      <div class="game-item"><span class="game-rank">#9</span><div class="game-info"><div class="game-title">Hades II</div><div class="game-meta">Supergiant · Abr 2026</div></div><span class="game-score meta">93</span></div>
+      <div class="game-item"><span class="game-rank">#10</span><div class="game-info"><div class="game-title">Tetris Effect: Connected</div><div class="game-meta">Enhance · Feb 2023</div></div><span class="game-score meta">93</span></div>
+      <div class="game-item"><span class="game-rank">#11</span><div class="game-info"><div class="game-title">Resident Evil 4 Remake</div><div class="game-meta">Capcom · Mar 2023</div></div><span class="game-score meta">93</span></div>
+      <div class="game-item shared-meta"><span class="game-rank">#12</span><div class="game-info"><div class="game-title">Clair Obscur: Expedition 33</div><div class="game-meta">Sandfall Interactive · Abr 2025</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#13</span><div class="game-info"><div class="game-title">Hollow Knight: Silksong</div><div class="game-meta">Team Cherry · Sep 2025</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#14</span><div class="game-info"><div class="game-title">Final Fantasy VII Rebirth</div><div class="game-meta">Square Enix · Feb 2024</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#15</span><div class="game-info"><div class="game-title">Forza Horizon 5</div><div class="game-meta">Playground Games · Abr 2025</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#16</span><div class="game-info"><div class="game-title">Street Fighter 6</div><div class="game-meta">Capcom · Jun 2023</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#17</span><div class="game-info"><div class="game-title">Demon's Souls</div><div class="game-meta">Bluepoint · Nov 2020</div></div><span class="game-score meta">92</span></div>
+      <div class="game-item"><span class="game-rank">#18</span><div class="game-info"><div class="game-title">Slay The Princess - The Pristine Cut</div><div class="game-meta">Black Tabby Games · Oct 2024</div></div><span class="game-score meta">91</span></div>
+      <div class="game-item"><span class="game-rank">#19</span><div class="game-info"><div class="game-title">Split Fiction</div><div class="game-meta">Hazelight · Mar 2025</div></div><span class="game-score meta">91</span></div>
+      <div class="game-item"><span class="game-rank">#20</span><div class="game-info"><div class="game-title">Persona 5 Royal</div><div class="game-meta">Atlus · Oct 2022</div></div><span class="game-score meta">91</span></div>
+      <div class="game-item"><span class="game-rank">#21</span><div class="game-info"><div class="game-title">Dave the Diver</div><div class="game-meta">Mintrocket · Abr 2024</div></div><span class="game-score meta">91</span></div>
+      <div class="game-item"><span class="game-rank">#22</span><div class="game-info"><div class="game-title">Rogue Legacy 2</div><div class="game-meta">Cellar Door · Jun 2023</div></div><span class="game-score meta">90</span></div>
+      <div class="game-item"><span class="game-rank">#23</span><div class="game-info"><div class="game-title">Citizen Sleeper 2: Starward Vector</div><div class="game-meta">Jump Over The Age · Ene 2025</div></div><span class="game-score meta">90</span></div>
+      <div class="game-item"><span class="game-rank">#24</span><div class="game-info"><div class="game-title">Marvel's Spider-Man 2</div><div class="game-meta">Insomniac · Oct 2023</div></div><span class="game-score meta">90</span></div>
+      <div class="game-item"><span class="game-rank">#25</span><div class="game-info"><div class="game-title">Destiny 2: The Final Shape</div><div class="game-meta">Bungie · Jun 2024</div></div><span class="game-score meta">90</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COINCIDENCIAS -->
+<div id="tab-shared" class="content">
+  <div class="list-wrapper">
+    <div class="list-title shared">🏆 Juegos que aparecen en 2 o más rankings (Top 25)</div>
+    <div class="game-list">
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Elden Ring</div><div class="shared-year">FromSoftware · 2022</div></div>
+        <span class="badge badge-imdb">IMDb #10 · 9.4</span>
+        <span class="badge badge-vandal">Vandal #1 · 9.82</span>
+        <span class="badge badge-meta">Meta #1 · 96</span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Red Dead Redemption II</div><div class="shared-year">Rockstar · 2018</div></div>
+        <span class="badge badge-imdb">IMDb #6 · 9.8</span>
+        <span class="badge badge-vandal">Vandal #2 · 9.68</span>
+        <span class="badge" style="background:transparent;"></span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">The Witcher 3: Wild Hunt</div><div class="shared-year">CD Projekt RED · 2015</div></div>
+        <span class="badge badge-imdb">IMDb #22 · 9.6</span>
+        <span class="badge badge-vandal">Vandal Top</span>
+        <span class="badge badge-meta">Meta #5 · 94</span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">God of War Ragnarök</div><div class="shared-year">Santa Monica · 2022</div></div>
+        <span class="badge badge-imdb">IMDb #7 · 9.5</span>
+        <span class="badge" style="background:transparent;"></span>
+        <span class="badge badge-meta">Meta #7 · 94</span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Clair Obscur: Expedition 33</div><div class="shared-year">Sandfall Interactive · 2025</div></div>
+        <span class="badge badge-imdb">IMDb #15 · 9.6</span>
+        <span class="badge" style="background:transparent;"></span>
+        <span class="badge badge-meta">Meta #12 · 92</span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Grand Theft Auto V</div><div class="shared-year">Rockstar · 2013</div></div>
+        <span class="badge badge-imdb">IMDb #12 · 9.4</span>
+        <span class="badge badge-vandal">Vandal #22 · 9.42</span>
+        <span class="badge" style="background:transparent;"></span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">The Last of Us</div><div class="shared-year">Naughty Dog · 2013</div></div>
+        <span class="badge badge-imdb">IMDb #1 · 9.7</span>
+        <span class="badge badge-vandal">Vandal Top 20</span>
+        <span class="badge" style="background:transparent;"></span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Sekiro: Shadows Die Twice</div><div class="shared-year">FromSoftware · 2019</div></div>
+        <span class="badge badge-imdb">IMDb #4 · 9.0</span>
+        <span class="badge badge-vandal">Vandal #24 · 9.40</span>
+        <span class="badge" style="background:transparent;"></span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Baldur's Gate 3</div><div class="shared-year">Larian Studios · 2023</div></div>
+        <span class="badge" style="background:transparent;"></span>
+        <span class="badge badge-vandal">Vandal #11 · 9.54</span>
+        <span class="badge badge-meta">Meta #2 · 96</span>
+      </div>
+      <div class="shared-item">
+        <div class="shared-info"><div class="shared-title">Metal Gear Solid V: The Phantom Pain</div><div class="shared-year">Konami · 2015</div></div>
+        <span class="badge badge-imdb">IMDb #20 · 8.7</span>
+        <span class="badge badge-vandal">Vandal Top</span>
+        <span class="badge" style="background:transparent;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Proyecto DAW · XML + XSD + XSLT · Miguel López León · Fuentes: IMDb, Vandal, Metacritic PS5 (2024–2025)</footer>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
