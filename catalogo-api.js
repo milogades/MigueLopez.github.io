@@ -1,14 +1,10 @@
-const API_KEY = "afd1cf59b5d2816a369620905e7653e0";
-const BASE_URL = "https://api.themoviedb.org/3";
-const LANG = "es-ES";
-
-async function getPeliculas(endpoint) {
-    const url = `${BASE_URL}${endpoint}?api_key=${API_KEY}&language=${LANG}`;
+async function getPeliculas(tipo) {
+    const url = `/api/tmdb?tipo=${encodeURIComponent(tipo)}`;
     const respuesta = await fetch(url);
 
     // fetch no lanza error con un 401 o 500: hay que comprobarlo a mano
     if (!respuesta.ok) {
-        throw new Error(`TMDB respondió ${respuesta.status}`);
+        throw new Error(`La API respondió ${respuesta.status}`);
     }
 
     const datos = await respuesta.json();
@@ -53,9 +49,9 @@ async function cargarCatalogo() {
     try {
         // Las tres peticiones salen a la vez en vez de una detrás de otra
         const [populares, valoradas, estrenos] = await Promise.all([
-            getPeliculas("/movie/popular"),
-            getPeliculas("/movie/top_rated"),
-            getPeliculas("/movie/upcoming")
+            getPeliculas("popular"),
+            getPeliculas("top_rated"),
+            getPeliculas("upcoming")
         ]);
 
         pintarPeliculas(populares, "populares");
