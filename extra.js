@@ -1,9 +1,20 @@
 const textos = {
     es: {
-        "nav-inicio": "INICIO",
-        "nav-portafolio": "PORTAFOLIO",
-        "nav-curriculum": "CURRICULUM",
-        "nav-contacto": "CONTACTO",
+        "ini-puesto": "Desarrollador web junior",
+        "ini-frase": "Trabajo en una aplicación real mientras termino DAW. En Cádiz o en remoto.",
+        "ini-experiencia": "Experiencia",
+        "ini-proyectos": "Proyectos",
+        "ini-sobre": "Sobre mí",
+        "ini-fecha": "Oct 2026 – presente",
+        "ini-remoto": "Remoto",
+        "ini-descargar-cv": "Descargar currículum (PDF)",
+        "ini-tecnologias": "Tecnologías",
+        "ini-ver-cv": "Ver currículum completo",
+        "ini-ver-proyectos": "Ver todos los proyectos",
+        "nav-inicio": "Inicio",
+        "nav-portafolio": "Portafolio",
+        "nav-curriculum": "Currículum",
+        "nav-contacto": "Contacto",
         "hero-badge": "Desarrollador Web · Cádiz / Remoto",
         "hero-1": "Soy",
         "hero-2": ", desarrollador web especializado en",
@@ -50,7 +61,7 @@ const textos = {
         "filtro-todos": "Todos",
         "proyecto-1": "proyecto encontrado",
         "proyecto-n": "proyectos encontrados",
-        "cv-titulo": "Curriculum",
+        "cv-titulo": "Currículum",
         "cv-texto": "Soy Miguel López León, desarrollador web en formación (2.º CFGS DAW) con base previa en Sistemas de Telecomunicaciones e Informáticos. Me enfoco en escribir código limpio, probado y mantenible, con especial atención al rendimiento y a la experiencia de usuario.",
         "edu-titulo": "Formación académica",
         "edu-daw": "CFGS Desarrollo de Aplicaciones Web (DAW)",
@@ -83,10 +94,21 @@ const textos = {
         "tema-claro": "Activar modo claro"
     },
     en: {
-        "nav-inicio": "HOME",
-        "nav-portafolio": "PORTFOLIO",
-        "nav-curriculum": "RESUME",
-        "nav-contacto": "CONTACT",
+        "ini-puesto": "Junior web developer",
+        "ini-frase": "Working on a real application while I finish my web development degree. In Cádiz or remote.",
+        "ini-experiencia": "Experience",
+        "ini-proyectos": "Projects",
+        "ini-sobre": "About me",
+        "ini-fecha": "Oct 2026 – present",
+        "ini-remoto": "Remote",
+        "ini-descargar-cv": "Download resume (PDF, in Spanish)",
+        "ini-tecnologias": "Technologies",
+        "ini-ver-cv": "View full resume",
+        "ini-ver-proyectos": "View all projects",
+        "nav-inicio": "Home",
+        "nav-portafolio": "Portfolio",
+        "nav-curriculum": "Resume",
+        "nav-contacto": "Contact",
         "hero-badge": "Web Developer · Cádiz / Remote",
         "hero-1": "I'm",
         "hero-2": ", a web developer focused on",
@@ -172,7 +194,7 @@ function idiomaActual() {
 }
 
 function aplicarTema() {
-    const oscuro = localStorage.getItem("tema") === "oscuro";
+    const oscuro = localStorage.getItem("tema") !== "claro";
     const t = textos[idiomaActual()];
     document.documentElement.classList.toggle("oscuro", oscuro);
 
@@ -214,6 +236,14 @@ function aplicarIdioma() {
         if (t[clave]) el.placeholder = t[clave];
     });
 
+    // Iconos sin texto: traduce el nombre que leen los lectores de pantalla
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+        const texto = t[el.dataset.i18nLabel];
+        if (!texto) return;
+        el.setAttribute("aria-label", texto);
+        if (el.matches("a")) el.title = texto;
+    });
+
     const boton = document.getElementById("btn-idioma");
     if (boton) {
         boton.textContent = t.idioma;
@@ -225,7 +255,7 @@ function aplicarIdioma() {
 }
 
 document.getElementById("btn-tema")?.addEventListener("click", () => {
-    const oscuro = localStorage.getItem("tema") === "oscuro";
+    const oscuro = localStorage.getItem("tema") !== "claro";
     localStorage.setItem("tema", oscuro ? "claro" : "oscuro");
     aplicarTema();
 });
@@ -268,6 +298,34 @@ if (formulario) {
 
         boton.disabled = false;
     });
+}
+
+// Inicio: marca en el índice la sección que se está leyendo
+const enlacesIndice = document.querySelectorAll(".indice a");
+if (enlacesIndice.length > 0) {
+    const secciones = document.querySelectorAll(".bloque");
+
+    const marcarSeccion = () => {
+        let actual = secciones[0].id;
+        secciones.forEach((seccion) => {
+            if (seccion.getBoundingClientRect().top < window.innerHeight * 0.4) actual = seccion.id;
+        });
+
+        // Al llegar al final de la página, siempre la última
+        const final = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (final) actual = secciones[secciones.length - 1].id;
+
+        enlacesIndice.forEach((enlace) => {
+            const esActual = enlace.getAttribute("href") === "#" + actual;
+            enlace.classList.toggle("activo", esActual);
+            if (esActual) enlace.setAttribute("aria-current", "true");
+            else enlace.removeAttribute("aria-current");
+        });
+    };
+
+    window.addEventListener("scroll", marcarSeccion, { passive: true });
+    window.addEventListener("resize", marcarSeccion);
+    marcarSeccion();
 }
 
 aplicarIdioma();

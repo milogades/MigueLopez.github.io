@@ -20,242 +20,145 @@
     <title>Miguel López León | Desarrollador Web</title>
     <link rel="canonical" href="https://miguellopezleon.es/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=9">
     <script>
-        if (localStorage.getItem("tema") === "oscuro") {
+        if (localStorage.getItem("tema") !== "claro") {
             document.documentElement.classList.add("oscuro");
         }
     </script>
 </head>
 <body>
+    <div class="inicio">
+        <header class="lateral">
+            <h1>Miguel López León</h1>
+            <p class="lateral-puesto" data-i18n="ini-puesto">Desarrollador web junior</p>
+            <p class="lateral-frase" data-i18n="ini-frase">Trabajo en una aplicación real mientras termino DAW. En Cádiz o en remoto.</p>
 
-    <header>
-        <div class="barra">
-            <a href="index.html" class="logo">
-                <span class="logo-letra">MLL</span>
-                <span class="logo-nombre">MIGUEL LÓPEZ LEÓN</span>
-            </a>
-            <nav aria-label="Navegación principal">
-                <ul>
-                    <li><a href="index.html" class="activo" data-i18n="nav-inicio">INICIO</a></li>
-                    <li><a href="portafolio.html" data-i18n="nav-portafolio">PORTAFOLIO</a></li>
-                    <li><a href="curriculum.html" data-i18n="nav-curriculum">CURRICULUM</a></li>
-                    <li><a href="contacto.html" data-i18n="nav-contacto">CONTACTO</a></li>
-                </ul>
+            <nav class="indice" aria-label="Secciones">
+                <a href="#sobre-mi" class="activo" data-i18n="ini-sobre">Sobre mí</a>
+                <a href="#experiencia" data-i18n="ini-experiencia">Experiencia</a>
+                <a href="#proyectos" data-i18n="ini-proyectos">Proyectos</a>
             </nav>
-            <div class="utiles">
-                <button type="button" class="btn-util" id="btn-idioma">ES</button>
-                <button type="button" class="btn-util" id="btn-tema">☾</button>
-            </div>
-        </div>
-    </header>
 
-    <main>
-        <section class="hero">
-            <p class="hero-badge" data-i18n="hero-badge">Desarrollador Web · Cádiz / Remoto</p>
-            <h1>
-                <span data-i18n="hero-1">Soy</span>
-                <span class="naranja">Miguel López León</span><span data-i18n="hero-2">, desarrollador web especializado en</span>
-                <span class="naranja" data-i18n="hero-3">aplicaciones web modernas</span>.
-            </h1>
-            <p class="hero-texto" data-i18n="hero-bio">
-                Estudiante de 2.º de CFGS Desarrollo de Aplicaciones Web (DAW) con titulación previa en Sistemas de Telecomunicaciones e Informáticos. Actualmente realizo prácticas como desarrollador web en Rocket Nova, trabajando en producción con Node.js, Express, Supabase, JavaScript y buenas prácticas de código.
-            </p>
-            <div class="hero-acciones">
-                <a href="portafolio.html" class="btn-primario" data-i18n="hero-ver-proyectos">Ver proyectos</a>
-                <a href="curriculum.html" class="btn-secundario" data-i18n="hero-ver-cv">Experiencia y CV</a>
-                <a href="contacto.html" class="btn-secundario" data-i18n="hero-btn">Contactarme</a>
+            <div class="lateral-pie">
+                <div class="lateral-enlaces">
+                    <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icono-svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icono-svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg></a>
+                    <a href="contacto.html" data-i18n-label="contacto-titulo" aria-label="Contacto" title="Contacto"><svg class="icono-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+                    <a href="CV_Miguel_Lopez_Leon.pdf" download data-i18n-label="ini-descargar-cv" aria-label="Descargar currículum (PDF)" title="Descargar currículum (PDF)"><svg class="icono-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 11v7"/><path d="m9 15 3 3 3-3"/></svg></a>
+                </div>
+                <div class="utiles">
+                    <button type="button" class="btn-util" id="btn-idioma">ES</button>
+                    <button type="button" class="btn-util" id="btn-tema">☾</button>
+                </div>
             </div>
-            <div class="hero-enlaces">
-                <a href="mailto:milo.gadir@gmail.com">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <span>milo.gadir@gmail.com</span>
-                </a>
-                <span aria-hidden="true">·</span>
-                <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-                    <span>GitHub</span>
-                </a>
-                <span aria-hidden="true">·</span>
-                <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-                    <span>LinkedIn</span>
-                </a>
-            </div>
-        </section>
+        </header>
 
-        <section class="seccion" id="experiencia">
-            <div class="seccion-cabecera">
-                <h2 data-i18n="exp-titulo">Experiencia laboral</h2>
-                <a href="curriculum.html" class="enlace-seccion" data-i18n="exp-ver-mas">Ver currículum completo →</a>
-            </div>
-            <article class="card-exp">
-                <div class="exp-top">
+        <main class="contenido">
+            <section class="bloque" id="sobre-mi">
+                <h2 data-i18n="ini-sobre">Sobre mí</h2>
+                <p data-i18n="cv-texto">Soy Miguel López León, desarrollador web en formación (2.º CFGS DAW) con base previa en Sistemas de Telecomunicaciones e Informáticos. Me enfoco en escribir código limpio, probado y mantenible, con especial atención al rendimiento y a la experiencia de usuario.</p>
+                <p data-i18n="cta-texto">Busco oportunidades como desarrollador web junior en remoto o en Cádiz. Escríbeme directamente o conéctate conmigo en GitHub y LinkedIn.</p>
+                <dl class="habilidades">
+                    <dt>Frontend</dt>
+                    <dd>HTML, CSS, JavaScript</dd>
+                    <dt data-i18n="hab-back">Backend y Datos</dt>
+                    <dd>Node.js, Express, Supabase, SQL, Java</dd>
+                    <dt data-i18n="hab-tools">Herramientas y Calidad</dt>
+                    <dd>Git, GitHub, node:test, Biome, Vercel</dd>
+                </dl>
+            </section>
+
+            <section class="bloque" id="experiencia">
+                <h2 data-i18n="ini-experiencia">Experiencia</h2>
+                <article class="puesto">
+                    <p class="puesto-fecha"><span data-i18n="ini-fecha">Oct 2026 – presente</span><span data-i18n="ini-remoto">Remoto</span></p>
                     <div>
-                        <h3 data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</h3>
-                        <p class="exp-empresa">Rocket Nova · Grupo Novayira</p>
+                        <h3><span data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</span>, Rocket Nova</h3>
+                        <p data-i18n="exp-resumen">Desarrollo y mantenimiento de un portal web multirol (afiliados, vendedores y compradores) siguiendo un flujo profesional basado en ramas por ticket, Pull Requests con revisión de código e integración continua.</p>
+                        <ul>
+                            <li data-i18n="exp-logro-1">Resolución de incidencias de backend y frontend en Node.js, Express, JavaScript (ES6+), HTML5 y CSS3, conectando servicios con Supabase y pasarela Stripe.</li>
+                            <li data-i18n="exp-logro-2">Optimización del rendimiento percibido sustituyendo bloqueos de carga por skeletons reutilizables y peticiones en paralelo con Promise.all.</li>
+                            <li data-i18n="exp-logro-3">Mejoras de accesibilidad, diseño responsive, internacionalización (ES/EN), validación de endpoints y cobertura con tests unitarios en node:test, Prettier y Biome.</li>
+                        </ul>
+                        <ul class="etiquetas" aria-label="Tecnologías" data-i18n-label="ini-tecnologias">
+                            <li>JavaScript</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>Supabase</li>
+                            <li>Stripe</li>
+                            <li>HTML y CSS</li>
+                            <li>node:test</li>
+                            <li>Git</li>
+                        </ul>
                     </div>
-                    <span class="exp-fecha" data-i18n="exp-fecha">Octubre 2026 – Actualidad · Remoto</span>
-                </div>
-                <p class="exp-resumen" data-i18n="exp-resumen">
-                    Desarrollo y mantenimiento de un portal web multirol (afiliados, vendedores y compradores) siguiendo un flujo profesional basado en ramas por ticket, Pull Requests con revisión de código e integración continua.
-                </p>
-                <ul class="exp-lista">
-                    <li data-i18n="exp-logro-1">Resolución de incidencias de backend y frontend en Node.js, Express, JavaScript (ES6+), HTML5 y CSS3, conectando servicios con Supabase y pasarela Stripe.</li>
-                    <li data-i18n="exp-logro-2">Optimización del rendimiento percibido sustituyendo bloqueos de carga por skeletons reutilizables y peticiones en paralelo con Promise.all.</li>
-                    <li data-i18n="exp-logro-3">Mejoras de accesibilidad, diseño responsive, internacionalización (ES/EN), validación de endpoints y cobertura con tests unitarios en node:test, Prettier y Biome.</li>
-                </ul>
-                <div class="chips">
-                    <span>Node.js</span>
-                    <span>Express</span>
-                    <span>JavaScript</span>
-                    <span>Supabase</span>
-                    <span>HTML5 &amp; CSS3</span>
-                    <span>Git &amp; Pull Requests</span>
-                    <span>node:test</span>
-                    <span>Prettier &amp; Biome</span>
-                    <span>i18n (ES/EN)</span>
-                </div>
-            </article>
-        </section>
+                </article>
+                <a href="curriculum.html" class="enlace-seccion" data-i18n="ini-ver-cv">Ver currículum completo</a>
+            </section>
 
-        <section class="seccion" id="habilidades">
-            <h2 data-i18n="hab-titulo">Habilidades y tecnologías</h2>
-            <div class="grid-habilidades">
-                <article class="card-hab">
-                    <h3 data-i18n="hab-front">Frontend</h3>
-                    <div class="chips">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript (ES6+)</span>
-                        <span data-i18n="hab-responsive">Diseño Responsive</span>
-                        <span data-i18n="hab-a11y">Accesibilidad</span>
-                        <span>i18n (ES/EN)</span>
-                    </div>
-                </article>
-                <article class="card-hab">
-                    <h3 data-i18n="hab-back">Backend y Datos</h3>
-                    <div class="chips">
-                        <span>Node.js</span>
-                        <span>Express</span>
-                        <span>REST APIs</span>
-                        <span>Supabase</span>
-                        <span>PostgreSQL / SQL</span>
-                        <span>Java</span>
-                    </div>
-                </article>
-                <article class="card-hab">
-                    <h3 data-i18n="hab-tools">Herramientas y Calidad</h3>
-                    <div class="chips">
-                        <span>Git &amp; GitHub</span>
-                        <span>Pull Requests</span>
-                        <span>node:test</span>
-                        <span>Prettier</span>
-                        <span>Biome</span>
-                        <span>Vercel</span>
-                        <span>Render</span>
-                    </div>
-                </article>
-            </div>
-        </section>
+            <section class="bloque" id="proyectos">
+                <h2 data-i18n="ini-proyectos">Proyectos</h2>
 
-        <section class="trabajos">
-            <div class="seccion-cabecera">
-                <h2 data-i18n="trabajos">Proyectos destacados</h2>
-                <a href="portafolio.html" class="enlace-seccion" data-i18n="proj-ver-todos">Ver todos con filtros →</a>
-            </div>
-            <div class="grid-trabajos grid-dos">
-                <article class="tarjeta">
-                    <a href="todo-a-markdown/" class="preview-link">
-                        <div class="preview">
-                            <img src="preview-todo-a-markdown.png" alt="Vista previa de Todo a Markdown" loading="lazy">
+                <article class="proyecto">
+                    <a href="todo-a-markdown/"><img src="preview-todo-a-markdown.png" alt="Vista previa de Todo a Markdown" loading="lazy"></a>
+                    <div>
+                        <h3 data-i18n="p5-titulo">Todo a Markdown</h3>
+                        <p data-i18n="p5-desc">Conversor 100 % en el navegador que transforma PDF, Word, Excel, PowerPoint, HTML, ZIP y enlaces en Markdown editable, con vista previa y exportación.</p>
+                        <ul class="etiquetas" aria-label="Tecnologías" data-i18n-label="ini-tecnologias">
+                            <li>JavaScript</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                        <div class="proyecto-enlaces">
+                            <a href="todo-a-markdown/" data-i18n="ver-demo">Ver demo</a>
+                            <a href="https://github.com/milogades/MigueLopez.github.io/tree/main/todo-a-markdown" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
-                    </a>
-                    <span class="etiqueta" data-i18n="p5-etiqueta">Aplicación web · Conversor</span>
-                    <h3 data-i18n="p5-titulo">Todo a Markdown</h3>
-                    <p class="tarjeta-desc" data-i18n="p5-desc">Conversor 100 % en el navegador que transforma PDF, Word, Excel, PowerPoint, HTML, ZIP y enlaces en Markdown editable, con vista previa y exportación.</p>
-                    <p class="tecnologias">HTML5 · CSS3 · JavaScript · Client-side</p>
-                    <div class="tarjeta-acciones">
-                        <a href="todo-a-markdown/" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
-                        <a href="https://github.com/milogades/MigueLopez.github.io/tree/main/todo-a-markdown" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
                     </div>
                 </article>
 
-                <article class="tarjeta">
-                    <a href="catalogo-api.html" class="preview-link">
-                        <div class="preview">
-                            <img src="preview-catalogo-api.png" alt="Vista previa de Catálogo de Películas TMDB" loading="lazy">
+                <article class="proyecto">
+                    <a href="catalogo-api.html"><img src="preview-catalogo-api.png" alt="Vista previa de Catálogo de Películas TMDB" loading="lazy"></a>
+                    <div>
+                        <h3 data-i18n="p1-titulo">Catálogo de Películas (TMDB)</h3>
+                        <p data-i18n="p1-desc">Aplicación web conectada a la API de TMDB que muestra películas populares, mejor valoradas y próximos estrenos de forma dinámica.</p>
+                        <ul class="etiquetas" aria-label="Tecnologías" data-i18n-label="ini-tecnologias">
+                            <li>JavaScript</li>
+                            <li>Fetch API</li>
+                            <li>CSS</li>
+                        </ul>
+                        <div class="proyecto-enlaces">
+                            <a href="catalogo-api.html" data-i18n="ver-demo">Ver demo</a>
+                            <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
-                    </a>
-                    <span class="etiqueta" data-i18n="p1-etiqueta">Proyecto web · API</span>
-                    <h3 data-i18n="p1-titulo">Catálogo de Películas (TMDB)</h3>
-                    <p class="tarjeta-desc" data-i18n="p1-desc">Aplicación web conectada a la API de TMDB que muestra películas populares, mejor valoradas y próximos estrenos de forma dinámica.</p>
-                    <p class="tecnologias">HTML5 · CSS3 · JavaScript · Fetch API</p>
-                    <div class="tarjeta-acciones">
-                        <a href="catalogo-api.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
-                        <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
                     </div>
                 </article>
 
-                <article class="tarjeta">
-                    <a href="lista-compra.html" class="preview-link">
-                        <div class="preview">
-                            <img src="preview-lista-compra.png" alt="Vista previa de Lista de la Compra Interactiva" loading="lazy">
+                <article class="proyecto">
+                    <a href="lista-compra.html"><img src="preview-lista-compra.png" alt="Vista previa de Lista de la Compra Interactiva" loading="lazy"></a>
+                    <div>
+                        <h3 data-i18n="p3-titulo">Lista de la Compra Interactiva</h3>
+                        <p data-i18n="p3-desc">App web ligera para gestionar la compra diaria con contadores de unidades, marcado rápido y exportación directa por WhatsApp.</p>
+                        <ul class="etiquetas" aria-label="Tecnologías" data-i18n-label="ini-tecnologias">
+                            <li>JavaScript</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
+                        <div class="proyecto-enlaces">
+                            <a href="lista-compra.html" data-i18n="ver-demo">Ver demo</a>
+                            <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer">GitHub</a>
                         </div>
-                    </a>
-                    <span class="etiqueta" data-i18n="p3-etiqueta">Aplicación web · Utilidad</span>
-                    <h3 data-i18n="p3-titulo">Lista de la Compra Interactiva</h3>
-                    <p class="tarjeta-desc" data-i18n="p3-desc">App web ligera para gestionar la compra diaria con contadores de unidades, marcado rápido y exportación directa por WhatsApp.</p>
-                    <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
-                    <div class="tarjeta-acciones">
-                        <a href="lista-compra.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
-                        <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
                     </div>
                 </article>
 
-                <article class="tarjeta">
-                    <a href="catalogo-videojuegos.html" class="preview-link">
-                        <div class="preview">
-                            <img src="preview-videojuegos.png" alt="Vista previa de Catálogo de Videojuegos" loading="lazy">
-                        </div>
-                    </a>
-                    <span class="etiqueta" data-i18n="p4-etiqueta">Proyecto web · Catálogo</span>
-                    <h3 data-i18n="p4-titulo">Catálogo de Videojuegos</h3>
-                    <p class="tarjeta-desc" data-i18n="p4-desc">Catálogo web de videojuegos con tarjetas estructuradas, diseño adaptable a móvil y organización clara de contenidos.</p>
-                    <p class="tecnologias">HTML5 · CSS3 · JavaScript</p>
-                    <div class="tarjeta-acciones">
-                        <a href="catalogo-videojuegos.html" class="btn-chip" data-i18n="ver-demo">Ver demo</a>
-                        <a href="https://github.com/milogades/catalogo-videojuegos" target="_blank" rel="noopener noreferrer" class="btn-chip-sec">GitHub</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="seccion cta-contacto">
-            <h2 data-i18n="cta-titulo">¿Hablamos?</h2>
-            <p class="cta-texto" data-i18n="cta-texto">Busco oportunidades como desarrollador web junior en remoto o en Cádiz. Escríbeme directamente o conéctate conmigo en GitHub y LinkedIn.</p>
-            <div class="hero-acciones">
-                <a href="mailto:milo.gadir@gmail.com" class="btn-primario">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <span>milo.gadir@gmail.com</span>
-                </a>
-                <a href="https://www.linkedin.com/in/miguel-l%C3%B3pez-le%C3%B3n-2a3794136/" target="_blank" rel="noopener noreferrer" class="btn-secundario">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/milogades" target="_blank" rel="noopener noreferrer" class="btn-secundario">
-                    <svg class="icono-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-                    <span>GitHub</span>
-                </a>
-                <a href="contacto.html" class="btn-secundario" data-i18n="cta-form">Formulario de contacto</a>
-            </div>
-        </section>
-    </main>
+                <a href="portafolio.html" class="enlace-seccion" data-i18n="ini-ver-proyectos">Ver todos los proyectos</a>
+            </section>
+        </main>
+    </div>
 
     <footer>
         <p>© 2026 Miguel López León · Cádiz</p>
     </footer>
 
-    <script src="extra.js?v=3"></script>
+    <script src="extra.js?v=8"></script>
 </body>
 </html>

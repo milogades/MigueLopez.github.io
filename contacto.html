@@ -20,9 +20,9 @@
     <title>Contacto | Miguel López León</title>
     <link rel="canonical" href="https://miguellopezleon.es/contacto.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=9">
     <script>
-        if (localStorage.getItem("tema") === "oscuro") {
+        if (localStorage.getItem("tema") !== "claro") {
             document.documentElement.classList.add("oscuro");
         }
     </script>
@@ -30,16 +30,13 @@
 <body>
     <header>
         <div class="barra">
-            <a href="index.html" class="logo">
-                <span class="logo-letra">MLL</span>
-                <span class="logo-nombre">MIGUEL LÓPEZ LEÓN</span>
-            </a>
+            <a href="index.html" class="logo">Miguel López León</a>
             <nav aria-label="Navegación principal">
                 <ul>
-                    <li><a href="index.html" data-i18n="nav-inicio">INICIO</a></li>
-                    <li><a href="portafolio.html" data-i18n="nav-portafolio">PORTAFOLIO</a></li>
-                    <li><a href="curriculum.html" data-i18n="nav-curriculum">CURRICULUM</a></li>
-                    <li><a href="contacto.html" class="activo" data-i18n="nav-contacto">CONTACTO</a></li>
+                    <li><a href="index.html" data-i18n="nav-inicio">Inicio</a></li>
+                    <li><a href="portafolio.html" data-i18n="nav-portafolio">Portafolio</a></li>
+                    <li><a href="curriculum.html" data-i18n="nav-curriculum">Currículum</a></li>
+                    <li><a href="contacto.html" class="activo" data-i18n="nav-contacto">Contacto</a></li>
                 </ul>
             </nav>
             <div class="utiles">
@@ -91,6 +88,6 @@
     <footer>
         <p>© 2026 Miguel López León · Cádiz</p>
     </footer>
-    <script src="extra.js?v=3"></script>
+    <script src="extra.js?v=8"></script>
 </body>
 </html>
