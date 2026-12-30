@@ -298,8 +298,19 @@ textarea:focus-visible {
 .enlace-seccion {
     display: inline-block;
     margin-top: 1.6rem;
-    padding: 0.5rem 0;
+    padding: 0.6rem 0;
+    border: 0;
+    background: none;
+    color: var(--titulo);
+    font: inherit;
     font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.enlace-seccion:hover {
+    color: var(--acento);
 }
 
 .habilidades {
@@ -314,14 +325,10 @@ textarea:focus-visible {
 }
 
 /* ---------- Cabecera de Portafolio, Currículum y Contacto ---------- */
-body > header {
-    border-bottom: 1px solid var(--borde);
-}
-
 .barra {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 1rem 4vw;
+    padding: 2.5rem 4vw 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -330,36 +337,11 @@ body > header {
 }
 
 .logo {
+    color: var(--acento);
+    padding: 0.6rem 0;
     font-weight: 700;
     font-size: 1.15rem;
     text-decoration: none;
-}
-
-.barra nav {
-    margin-left: auto;
-}
-
-.barra nav ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.6rem;
-}
-
-.barra nav a {
-    display: inline-block;
-    padding: 0.6rem 0;
-    font-weight: 500;
-    color: var(--texto);
-    text-decoration: none;
-}
-
-.barra nav a:hover {
-    color: var(--titulo);
-}
-
-.barra nav a.activo {
-    color: var(--acento);
 }
 
 .trabajos,
@@ -367,10 +349,10 @@ body > header {
 #contacto {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 4rem 4vw;
+    padding: 1.2rem 4vw 4rem;
 }
 
-.trabajos h2,
+.trabajos h1,
 #curriculum h2,
 #contacto h2 {
     font-size: clamp(2rem, 4vw, 2.75rem);
@@ -378,90 +360,100 @@ body > header {
     margin-bottom: 1.6rem;
 }
 
-/* ---------- Portafolio ---------- */
-.caja-filtros {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.8rem 2rem;
-    margin-bottom: 2.4rem;
+/* La flecha se desliza al pasar el ratón o al llegar con el teclado */
+.logo span {
+    display: inline-block;
+    margin-right: 0.15rem;
+    transition: transform 0.2s ease;
 }
 
-.filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+.logo:hover span,
+.logo:focus-visible span {
+    transform: translateX(-0.4rem);
 }
 
-.filtro {
-    min-height: 44px;
-    padding: 0 1.1rem;
-    border: 1px solid var(--borde);
-    border-radius: 6px;
-    background: transparent;
+/* ---------- Todos los proyectos ---------- */
+.sprite {
+    position: absolute;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla th,
+.tabla td {
+    padding: 1.1rem 1.5rem 1.1rem 0;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+.tabla th {
     color: var(--titulo);
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
+    font-weight: 600;
 }
 
-.filtro:hover {
-    border-color: var(--acento);
+.tabla tbody th {
+    font-size: 1.1rem;
+    line-height: 1.3;
 }
 
-.filtro.activo {
-    background: var(--acento);
-    border-color: var(--acento);
-    color: var(--sobre-acento);
+/* Tecnologías con logotipo en lugar de palabra */
+.tabla .etiquetas {
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.tabla .etiquetas li {
+    padding: 0;
+    background: none;
+    color: var(--texto);
+}
+
+.icono-tec {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+/* La palabra no se ve, pero la leen los lectores de pantalla */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.tabla-enlaces {
+    white-space: nowrap;
+}
+
+.tabla-enlaces a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -0.7rem 0;
+    vertical-align: middle;
+}
+
+/* Alinea el primer icono con el título de la columna */
+.tabla-enlaces a:first-child {
+    margin-left: -12px;
+}
+
+.tabla-enlaces a:hover {
+    color: var(--acento);
 }
 
 .grid-dos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3.2rem 2.4rem;
-}
-
-.preview img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    border: 1px solid var(--borde);
-    border-radius: 6px;
-    transition: border-color 0.2s ease;
-}
-
-.preview-link:hover img {
-    border-color: var(--acento);
-}
-
-.etiqueta {
-    display: block;
-    margin-top: 1rem;
-    font-size: 0.95rem;
-}
-
-.tarjeta h3 {
-    font-size: 1.4rem;
-    margin: 0.2rem 0 0.5rem;
-}
-
-.tecnologias {
-    margin-top: 0.5rem;
-    font-weight: 500;
-    color: var(--titulo);
-}
-
-.tarjeta-acciones {
-    display: flex;
-    gap: 1.5rem;
-    font-weight: 600;
-}
-
-.tarjeta-acciones a {
-    padding: 0.6rem 0;
 }
 
 /* ---------- Currículum ---------- */
@@ -720,13 +712,7 @@ body > footer {
         padding-right: 6vw;
     }
 
-    .barra nav {
-        order: 3;
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .grid-dos,
+        .grid-dos,
     .grid-habilidades,
     .contacto-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -739,17 +725,76 @@ body > footer {
         gap: 0.8rem;
     }
 
+    /* Todos los proyectos: filas compactas, con iconos en lugar de palabras */
+    .tabla,
+    .tabla thead,
+    .tabla tbody {
+        display: block;
+    }
+
+    .tabla tr {
+        display: grid;
+        grid-template-columns: 3.6rem minmax(0, 1fr) auto;
+        align-items: center;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0;
+        border: 0;
+    }
+
+    .tabla thead .tabla-solo-pc {
+        display: none;
+    }
+
+    .tabla tbody th {
+        font-size: 1.0625rem;
+        font-weight: 500;
+    }
+
+    .tabla-anio {
+        align-self: start;
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+
+    .tabla-creado {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .tabla-enlaces {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        display: flex;
+    }
+
+    .tabla-enlaces a,
+    .tabla-enlaces a:first-child {
+        margin: 0;
+    }
+
+    .tabla .etiquetas {
+        gap: 0.7rem;
+        margin: 0.45rem 0 0;
+    }
+
+    .icono-tec {
+        width: 17px;
+        height: 17px;
+    }
+
     /* Primero el texto y debajo la captura */
     .proyecto > a {
         order: 2;
         max-width: 17rem;
     }
 
-    .proyecto + .proyecto {
-        margin-top: 3.4rem;
+    .proyecto + .proyecto,
     }
-
-}
 
 /* Ordenador: la fecha en una columna a la izquierda del puesto */
 @media (min-width: 901px) {
