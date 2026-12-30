@@ -110,9 +110,10 @@ nav a:hover {
 
 .hero h1 {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-size: clamp(1.85rem, 3.6vw, 2.7rem);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.18;
+    text-wrap: balance;
     margin-bottom: 1.25rem;
 }
 
@@ -138,6 +139,7 @@ nav a:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.45rem;
     text-decoration: none;
     font-weight: 600;
     font-size: 0.92rem;
@@ -182,6 +184,21 @@ nav a:hover {
     color: #374151;
     text-decoration: none;
     font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.link-icono {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.icono-svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
 .hero-enlaces a:hover {
@@ -384,6 +401,14 @@ nav a:hover {
     transform: scale(0.5);
     transform-origin: top left;
     pointer-events: none;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
 }
 
 .preview-ilustrado {
