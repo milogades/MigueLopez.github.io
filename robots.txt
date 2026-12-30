@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /puerta-eden/
+
+Sitemap: https://miguellopezleon.es/sitemap.xml
