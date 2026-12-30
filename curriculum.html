@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
     <meta charset="UTF-8">
+    <!-- La web ya tiene español e inglés: evita que el navegador la traduzca encima -->
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Currículum de Miguel López León: experiencia en Rocket Nova, formación en DAW y Sistemas de Telecomunicaciones e Informáticos, y stack tecnológico.">
     <meta property="og:type" content="website">
@@ -20,7 +22,7 @@
     <title>Curriculum | Miguel López León</title>
     <link rel="canonical" href="https://miguellopezleon.es/curriculum.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=17">
     <script>
         if (localStorage.getItem("tema") !== "claro") {
             document.documentElement.classList.add("oscuro");
@@ -33,7 +35,7 @@
             <a href="index.html" class="logo"><span aria-hidden="true">←</span> Miguel López León</a>
             <div class="utiles">
                 <button type="button" class="btn-util" id="btn-idioma">ES</button>
-                <button type="button" class="btn-util" id="btn-tema">☾</button>
+                <button type="button" class="btn-util" id="btn-tema"></button>
             </div>
         </div>
     </header>
@@ -160,6 +162,6 @@
     <footer>
         <p>© 2026 Miguel López León · Cádiz</p>
     </footer>
-    <script src="extra.js?v=10"></script>
+    <script src="extra.js?v=11"></script>
 </body>
 </html>

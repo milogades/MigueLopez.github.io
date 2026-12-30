@@ -83,6 +83,8 @@ textarea:focus-visible {
 }
 
 .btn-util {
+    display: inline-grid;
+    place-items: center;
     min-width: 44px;
     height: 44px;
     border: 1px solid var(--borde);
@@ -241,7 +243,6 @@ textarea:focus-visible {
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    white-space: nowrap;
 }
 
 .bloque p + p {
