@@ -211,7 +211,7 @@ textarea:focus-visible {
 }
 
 .puesto h3 {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     margin-bottom: 0.8rem;
 }
 
@@ -282,7 +282,7 @@ textarea:focus-visible {
 }
 
 .proyecto h3 {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     margin-bottom: 0.4rem;
 }
 
@@ -316,12 +316,14 @@ textarea:focus-visible {
 
 .proyecto-enlaces {
     display: flex;
-    gap: 1.5rem;
-    font-weight: 600;
+    margin: 0.4rem 0 0 -12px;
 }
 
 .proyecto-enlaces a {
-    padding: 0.6rem 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
 }
 
 .enlace-seccion {
@@ -724,7 +726,9 @@ body > footer {
         margin: 0 -6vw 0.8rem;
         padding: 1rem 6vw;
         background: var(--fondo);
-        font-size: 1.35rem;
+        font-size: 1.0625rem;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
     }
 
     /* Las tecnologías ya salen en cada puesto y proyecto */
@@ -751,7 +755,7 @@ body > footer {
 @media (max-width: 560px) {
     .proyecto {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.8rem;
+        gap: 0;
     }
 
     /* Todos los proyectos: filas compactas, con iconos en lugar de palabras */
@@ -816,10 +820,23 @@ body > footer {
         height: 17px;
     }
 
-    /* Primero el texto y debajo la captura */
+    /* Título y descripción, luego la captura, y debajo tecnologías y enlaces */
+    .proyecto > div {
+        display: contents;
+    }
+
     .proyecto > a {
-        order: 2;
+        order: 1;
         max-width: 17rem;
+        margin-top: 1rem;
+    }
+
+    .proyecto .etiquetas {
+        order: 2;
+    }
+
+    .proyecto .proyecto-enlaces {
+        order: 3;
     }
 
     .proyecto + .proyecto,
@@ -835,6 +852,26 @@ body > footer {
 
     .puesto-fecha {
         margin: 0.15rem 0 0;
+    }
+
+    /* Sin títulos a la vista, el espacio es lo que separa las secciones */
+    .bloque:not(:last-child) {
+        margin-bottom: 8.5rem;
+    }
+
+    .proyecto + .proyecto {
+        margin-top: 3.8rem;
+    }
+
+    /* El índice de la izquierda ya dice la sección: el título queda solo para lectores de pantalla */
+    .bloque > h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
 
@@ -862,10 +899,6 @@ body > footer {
     .puesto:hover::before,
     .proyecto:hover::before {
         opacity: 1;
-    }
-
-    .bloque > h2 {
-        margin-bottom: 2.1rem;
     }
 
     .titulo-enlace::after {

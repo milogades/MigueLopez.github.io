@@ -22,7 +22,7 @@
     <title>Miguel López León | Desarrollador Web</title>
     <link rel="canonical" href="https://miguellopezleon.es/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=17">
+    <link rel="stylesheet" href="styles.css?v=18">
     <script>
         if (localStorage.getItem("tema") !== "claro") {
             document.documentElement.classList.add("oscuro");
@@ -30,6 +30,14 @@
     </script>
 </head>
 <body>
+    <!-- Iconos de los enlaces de cada proyecto -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+        <defs>
+            <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18c-3-3-3-15 0-18Z"/></symbol>
+            <symbol id="i-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></symbol>
+        </defs>
+    </svg>
+
     <div class="inicio">
         <header class="lateral">
             <h1>Miguel López León</h1>
@@ -74,9 +82,9 @@
             <section class="bloque" id="experiencia">
                 <h2 data-i18n="ini-experiencia">Experiencia</h2>
                 <article class="puesto">
-                    <p class="puesto-fecha"><span data-i18n="ini-fecha">Oct 2026 – presente</span><span data-i18n="ini-remoto">Remoto</span></p>
+                    <p class="puesto-fecha"><span data-i18n="ini-fecha">Oct 2026 – presente</span></p>
                     <div>
-                        <h3><span data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</span>, Rocket Nova</h3>
+                        <h3><span data-i18n="exp-rol">Desarrollador Web (Prácticas FCT)</span> · Rocket Nova</h3>
                         <p data-i18n="exp-resumen">Desarrollo y mantenimiento de un portal web multirol (afiliados, vendedores y compradores) siguiendo un flujo profesional basado en ramas por ticket, Pull Requests con revisión de código e integración continua.</p>
                         <ul>
                             <li data-i18n="exp-logro-1">Resolución de incidencias de backend y frontend en Node.js, Express, JavaScript (ES6+), HTML5 y CSS3, conectando servicios con Supabase y pasarela Stripe.</li>
@@ -111,8 +119,8 @@
                             <li>CSS</li>
                         </ul>
                         <div class="proyecto-enlaces">
-                            <a href="todo-a-markdown/" target="_blank" rel="noopener" data-i18n="ver-demo">Ver demo</a>
-                            <a href="https://github.com/milogades/MigueLopez.github.io/tree/main/todo-a-markdown" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="todo-a-markdown/" target="_blank" rel="noopener" data-i18n-label="ver-demo" aria-label="Ver demo" title="Ver demo"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-web"/></svg></a>
+                            <a href="https://github.com/milogades/MigueLopez.github.io/tree/main/todo-a-markdown" target="_blank" rel="noopener noreferrer" data-i18n-label="tabla-codigo" aria-label="Código" title="Código"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-codigo"/></svg></a>
                         </div>
                     </div>
                 </article>
@@ -128,8 +136,8 @@
                             <li>CSS</li>
                         </ul>
                         <div class="proyecto-enlaces">
-                            <a href="catalogo-api.html" target="_blank" rel="noopener" data-i18n="ver-demo">Ver demo</a>
-                            <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="catalogo-api.html" target="_blank" rel="noopener" data-i18n-label="ver-demo" aria-label="Ver demo" title="Ver demo"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-web"/></svg></a>
+                            <a href="https://github.com/milogades/catalogo-peliculas" target="_blank" rel="noopener noreferrer" data-i18n-label="tabla-codigo" aria-label="Código" title="Código"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-codigo"/></svg></a>
                         </div>
                     </div>
                 </article>
@@ -145,8 +153,8 @@
                             <li>CSS</li>
                         </ul>
                         <div class="proyecto-enlaces">
-                            <a href="lista-compra.html" target="_blank" rel="noopener" data-i18n="ver-demo">Ver demo</a>
-                            <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="lista-compra.html" target="_blank" rel="noopener" data-i18n-label="ver-demo" aria-label="Ver demo" title="Ver demo"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-web"/></svg></a>
+                            <a href="https://github.com/milogades/lista-compra" target="_blank" rel="noopener noreferrer" data-i18n-label="tabla-codigo" aria-label="Código" title="Código"><svg class="icono-enlace" width="20" height="20" aria-hidden="true"><use href="#i-codigo"/></svg></a>
                         </div>
                     </div>
                 </article>
