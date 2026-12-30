@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Todo a Markdown | Miguel López León</title>
+<meta name="description" content="Conversor de documentos a Markdown 100 % en el navegador: PDF, Word, PowerPoint, Excel, EPUB, HTML, CSV, ZIP y enlaces.">
+<meta name="author" content="Miguel López León">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--soft:light-dark(#62636c,#a3a5b4);--line:light-dark(#d9dae0,#2b2d3f);--pane:light-dark(#f3f4f7,#161826);--blue:light-dark(#1d2bd8,#2733c9);--link:light-dark(#1d2bd8,#9aa4ff);--bad:light-dark(#b3161b,#ff9490)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+button:hover,.btn:hover{border-color:var(--link)}
+button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:20px max(4vw,16px) 24px}
+header>div{max-width:1240px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.back-link{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border:1px solid #ffffff66;border-radius:6px;transition:background .15s}
+.back-link:hover{background:#ffffff1f}
+.app-footer{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 28px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:center}
+.app-footer a{color:var(--link);text-decoration:none}
+.app-footer a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,4.4vw,46px)}
+.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+header #drop{background:none;color:#fff;text-align:start;font-weight:400;border:2px dashed #ffffff99;border-radius:8px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;cursor:pointer;min-height:158px}
+header #drop.over{background:#ffffff26;border-style:solid}
+#drop b{font-size:19px;font-weight:600}
+#drop span,.urls small{font-size:14px;color:#e4e6ff}
+.urls{display:flex;flex-direction:column;gap:10px}
+.urls label{font-size:19px;font-weight:600}
+#urls{flex:1;min-height:70px;resize:vertical;border:0;border-radius:6px;padding:10px 12px;background:#fff;color:#14110f;color-scheme:light}
+.urls>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.urls button{flex:none}
+header button{border-color:#fff;background:#fff;color:#1d2bd8}
+header :focus-visible{outline-color:#fff}
+@media(max-width:620px){.in{grid-template-columns:minmax(0,1fr)}header #drop{min-height:120px}}
+</style>
+<header><div>
+  <div class="top"><h1>Todo a Markdown</h1><a href="../portafolio.html" class="back-link">← Volver al portafolio</a></div>
+  <div class="in">
+    <input type="file" id="file" multiple hidden>
+    <button type="button" id="drop">
+      <b>Suelta aquí tus documentos</b>
+      <span>o haz clic para elegirlos. PDF, Word, PowerPoint, Excel, LibreOffice, EPUB, HTML, CSV, RTF, correos .eml, notebooks, código, subtítulos, imágenes, audio y ZIP.</span>
+    </button>
+    <div class="urls">
+      <label for="urls">Pega uno o varios enlaces</label>
+      <textarea id="urls" placeholder="https://ejemplo.com/articulo" spellcheck="false"></textarea>
+      <div><small>Webs, Google Docs y Drive, Notion y YouTube. Uno por línea.</small><button type="button" id="go">Convertir</button></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+main{margin:auto;padding:24px 0 40px;width:min(1240px,100% - max(8vw,32px));display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+aside h2{font-size:22px;margin-bottom:10px}
+#list,#hlist{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line);max-height:60vh;overflow-y:auto}
+:is(#list,#hlist) li{display:flex;border-bottom:1px solid var(--line)}
+#list li.on{background:var(--pane)}
+:is(#list,#hlist) button{border:0;background:none;border-radius:0}
+:is(#list,#hlist) .pick{flex:1;display:block;text-align:start;padding:9px 8px;font-weight:500}
+:is(#list,#hlist) .pick span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#list,#hlist) small{font-size:13px;font-weight:400;color:var(--soft)}
+#list .err small{color:var(--bad)}
+:is(#list,#hlist) .del{width:44px;padding:0;color:var(--soft);font-size:20px}
+.side{display:grid;gap:10px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.pick2{display:grid;gap:4px;font-size:15px}
+select{font:inherit;color:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+#hist{border-top:1px solid var(--line);padding-top:4px}
+summary{font:500 22px/1.05 Spectral,Georgia,serif;min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+summary::after{content:"+";font-family:Inter,sans-serif;font-size:20px;color:var(--soft)}
+[open]>summary::after{content:"−"}
+#hist .priv{margin-top:10px}
+.priv{font-size:13px;color:var(--soft);margin:0}
+#name{font-size:26px;overflow-wrap:anywhere;margin-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tabs{display:flex;margin-inline-end:auto}
+.tabs button{border-radius:0}.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0;border-inline-start:0}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#md,#view{display:block;width:100%;height:max(420px,62vh);border:1px solid var(--line);border-radius:6px;background:var(--pane)}
+#md{resize:vertical;padding:18px;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+#view{overflow:auto;contain:paint;background:var(--bg)}
+#stat{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:21px}
+.note{background:var(--pane);border-radius:6px;padding:16px;margin-bottom:12px}
+.note p{margin:0 0 12px}.note ol{margin:0 0 14px;padding-inline-start:22px}.note li{margin-block:6px;overflow-wrap:anywhere}
+#langbox{max-width:260px;margin-bottom:12px}
+.note a{color:var(--link)}
+#paste{min-height:110px;max-height:180px;overflow:auto;border:2px dashed var(--link);border-radius:6px;padding:14px;color:var(--soft);background:var(--bg)}
+#empty{padding:40px 0;color:var(--soft)}
+@media(max-width:760px){#list{max-height:236px}main{grid-template-columns:minmax(0,1fr)}.tabs{width:100%}.tabs button{flex:1}}
+</style>
+<main>
+  <aside>
+    <h2>Documentos</h2>
+    <ul id="list"></ul>
+    <div class="side">
+      <button id="all" hidden>Descargar todo (.zip)</button>
+      <button id="join" hidden>Unir todo en un .md</button>
+      <button id="clear">Vaciar lista</button>
+      <label class="pick2" for="imgs">Imágenes<select id="imgs"><option value="dir">En una carpeta (.zip)</option><option value="in">Dentro del .md</option><option value="no">Quitarlas</option></select></label>
+      <label class="chk"><input type="checkbox" id="art" checked>En webs, solo el artículo</label>
+      <p class="priv" id="priv">Los archivos se convierten en tu navegador y no se suben a ningún sitio.</p>
+      <details id="hist" hidden><summary>Historial</summary>
+        <ul id="hlist"></ul>
+        <button id="hclear">Borrar historial</button>
+        <p class="priv">Se guarda solo en este navegador: las 100 últimas conversiones.</p>
+      </details>
+    </div>
+  </aside>
+  <section aria-live="polite">
+    <p id="empty" hidden>Añade un documento o un enlace para ver aquí su Markdown.</p>
+    <div id="res">
+      <h2 id="name"></h2>
+      <div class="note" id="msg" hidden></div>
+      <div class="note" id="web" hidden>
+        <p id="why"></p>
+        <ol>
+          <li>Abre <a id="open" target="_blank" rel="noopener"></a></li>
+          <li id="step2"></li>
+          <li>Vuelve y pega en el recuadro.</li>
+        </ol>
+        <div id="paste" contenteditable="true" role="textbox" aria-label="Pega aquí el contenido de la página">Haz clic y pega aquí</div>
+      </div>
+      <div class="note" id="scan" hidden>
+        <p id="scantext"></p>
+        <label class="pick2" id="langbox" for="lang" hidden>Idioma del audio<select id="lang"><option value="spanish">Español</option><option value="english">Inglés</option><option value="french">Francés</option><option value="italian">Italiano</option><option value="portuguese">Portugués</option><option value="german">Alemán</option><option value="catalan">Catalán</option></select></label>
+        <button class="main" id="ocr">Leer el texto</button> <button id="stop" hidden>Parar</button>
+      </div>
+      <div id="out">
+        <div class="bar">
+          <div class="tabs"><button id="t1" aria-pressed="true">Markdown</button><button id="t2" aria-pressed="false">Vista previa</button></div>
+          <button id="copy">Copiar</button><button class="main" id="save" hidden>Descargar</button>
+        </div>
+        <textarea id="md" spellcheck="false" aria-label="Markdown, se puede editar"></textarea>
+        <div id="view" hidden></div>
+        <p id="stat"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="app-footer">© 2026 <a href="../index.html">Miguel López León</a> · Todos los derechos reservados</footer>
+<script src="lib/turndown.js"></script>
+<script src="lib/turndown-plugin-gfm.js"></script>
+<script src="lib/Readability.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/mammoth.browser.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/marked.umd.js"></script>
+<script src="lib/purify.min.js"></script>
+<script src="fuentes.js"></script>
+<script src="convert.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
