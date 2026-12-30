@@ -609,6 +609,49 @@ footer {
     background: #115e59;
 }
 
+.formulario button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.estado-form {
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.75rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.estado-form:empty {
+    display: none;
+}
+
+.estado-form.enviando {
+    background: #f3f4f6;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.estado-form.exito {
+    background: #f0fdfa;
+    color: #0f766e;
+    border-color: #99f6e4;
+}
+
+.estado-form.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 3px;
+}
+
 .contacto-info {
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -795,6 +838,31 @@ html.oscuro .formulario textarea {
     color: #f4f4f5;
     border-color: #3f3f46;
     border-left-color: #2dd4bf;
+}
+
+html.oscuro .estado-form.enviando {
+    background: #27272a;
+    color: #d4d4d8;
+    border-color: #3f3f46;
+}
+
+html.oscuro .estado-form.exito {
+    background: #134e4a;
+    color: #ccfbf1;
+    border-color: #0f766e;
+}
+
+html.oscuro .estado-form.error {
+    background: #450a0a;
+    color: #fecaca;
+    border-color: #991b1b;
+}
+
+html.oscuro a:focus-visible,
+html.oscuro button:focus-visible,
+html.oscuro input:focus-visible,
+html.oscuro textarea:focus-visible {
+    outline-color: #2dd4bf;
 }
 
 html.oscuro .cta-contacto,

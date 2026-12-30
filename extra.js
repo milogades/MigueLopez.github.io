@@ -21,6 +21,7 @@ const textos = {
         "exp-logro-2": "Optimización del rendimiento percibido sustituyendo bloqueos de carga por skeletons reutilizables y peticiones en paralelo con Promise.all.",
         "exp-logro-3": "Mejoras de accesibilidad, diseño responsive, internacionalización (ES/EN), validación de endpoints y cobertura con tests unitarios en node:test, Prettier y Biome.",
         "ref-titulo": "Referencia profesional:",
+        "ref-titulo-contacto": "Referencia profesional",
         "hab-titulo": "Habilidades y tecnologías",
         "hab-front": "Frontend",
         "hab-back": "Backend y Datos",
@@ -102,6 +103,7 @@ const textos = {
         "exp-logro-2": "Improved perceived loading performance by replacing blocking loaders with reusable skeletons and parallel requests via Promise.all.",
         "exp-logro-3": "Delivered accessibility, responsive design, ES/EN internationalization, endpoint validation and unit test coverage with node:test, Prettier and Biome.",
         "ref-titulo": "Professional reference:",
+        "ref-titulo-contacto": "Professional reference",
         "hab-titulo": "Skills & technologies",
         "hab-front": "Frontend",
         "hab-back": "Backend & Data",
@@ -242,6 +244,7 @@ if (formulario) {
         const t = textos[idiomaActual()];
 
         boton.disabled = true;
+        estado.className = "estado-form enviando";
         estado.textContent = t.enviando;
 
         try {
@@ -253,9 +256,11 @@ if (formulario) {
             if (!respuesta.ok || !datos.success) {
                 throw new Error(datos.message || "error");
             }
+            estado.className = "estado-form exito";
             estado.textContent = t.enviado;
             formulario.reset();
         } catch (_error) {
+            estado.className = "estado-form error";
             estado.textContent = t["error-envio"];
         }
 
